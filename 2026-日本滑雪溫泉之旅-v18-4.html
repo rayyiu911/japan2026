@@ -1,0 +1,3292 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2026 日本滑雪溫泉之旅 v18.4</title>
+    <style>
+:root{--p:#1e3a8a;--a:#0284c7;--bg:#eff6ff;--t:#1e293b}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0;background:var(--bg);color:var(--t);padding-bottom:136px;overflow-x:hidden;transition:background-color .22s ease}
+body.theme-itin{background:#eff6ff}
+body.theme-lug{background:#f5f3ff}
+body.theme-gift{background:#fdf2f8}
+body.theme-photo{background:#ecfdf5}
+body.theme-tools{background:#fffbeb}
+
+/* 頂部 Header */
+header{background:linear-gradient(135deg,#1e3a8a,#0369a1);color:#fff;padding:10px 12px 11px;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(15,23,42,.16)}
+.h-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.h-title-wrap{min-width:0;flex:1}
+h1{margin:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{font-size:10.5px;opacity:.92;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h-right-acts{display:flex;gap:5px;flex-shrink:0;align-items:center}
+
+.btn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;padding:5px 8px;border-radius:8px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn.active-pill{background:#fff;color:#1e3a8a;border-color:#fff;font-weight:800}
+.btn.gap-pill{background:rgba(249,115,22,.32);border-color:#fdba74;color:#ffedd5;font-weight:800}
+.btn.gap-pill.all-clear{background:rgba(16,185,129,.28);border-color:#6ee7b7;color:#d1fae5}
+.btn.finance-pill{background:rgba(253,224,71,.24);border-color:#fde047;color:#fef9c3;font-weight:800}
+.btn.status-pill{background:rgba(16,185,129,.25);border-color:#6ee7b7;color:#ecfdf5}
+.btn.status-pill.locked{background:rgba(239,68,68,.26);border-color:#fca5a5;color:#fee2e2}
+
+.bar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.bar-grid .btn{width:100%;text-align:center;padding:6px 4px;font-size:12px}
+
+.filter-bar{display:flex;gap:6px;padding:8px 10px 0;max-width:740px;margin:0 auto;flex-wrap:wrap}
+.filter-bar select{padding:6px 8px;border-radius:7px;border:1px solid #cbd5e1;font-size:13px;background:#fff;color:#1e293b}
+.photo-mode-bar{display:flex;gap:6px;padding:8px 10px 0;max-width:740px;margin:0 auto;flex-wrap:wrap;align-items:center}
+.wx-btn{padding:5px 9px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-size:12px;font-weight:700;cursor:pointer}
+.wx-btn.on{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
+
+.box{padding:10px;max-width:740px;margin:0 auto}
+.box.split-mode{max-width:100%;display:grid;grid-template-columns:1.12fr 0.88fr;gap:8px;align-items:start;padding:8px}
+.box.split-mode > div{min-width:0}
+.col-head{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.82);border:1px solid rgba(148,163,184,.35);padding:7px 10px;border-radius:9px;margin-bottom:8px;font-size:12px;font-weight:700;color:#1e293b;gap:4px}
+.pool-panel{background:#fffbeb;border:1.5px solid #fcd34d;border-radius:12px;padding:7px;position:sticky;top:86px;max-height:calc(100vh - 225px);overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;min-width:0}
+.pool-card{background:#fff;border-radius:8px;padding:7px 8px;margin-bottom:6px;border-left:4px solid #f59e0b;box-shadow:0 1px 2px rgba(0,0,0,.08);touch-action:pan-y}
+.pool-card.dragging,.card.dragging{opacity:.4}
+.drag-grip{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:800;cursor:grab;touch-action:none;user-select:none}
+.itin-grip{background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:800;cursor:grab;touch-action:none;user-select:none}
+.drop-slot{border:1.5px dashed transparent;border-radius:8px;min-height:6px;margin:2px 0;transition:all .15s;display:flex;align-items:center;justify-content:center;font-size:12px;color:transparent}
+.drop-slot.active-target{border-color:#0284c7;background:#e0f2fe;min-height:28px;color:#0369a1;font-weight:700}
+.drop-slot.hover-over{border-color:#059669;background:#d1fae5;min-height:36px;color:#065f46;font-weight:800}
+
+/* 淺色卡底 + 頂部細色條 + 右側 Emoji 圖案佈局 */
+.card{position:relative;overflow:hidden;background:#ffffff;border:1px solid #bae6fd;border-radius:12px;padding:12px;margin-bottom:9px;box-shadow:0 1px 3px rgba(15,23,42,.07)}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:#0284c7}
+.card.住宿{background:#f5f3ff;border-color:#ddd6fe}
+.card.住宿::before{background:#7c3aed}
+.card.航班{background:#fef2f2;border-color:#fecaca}
+.card.航班::before{background:#dc2626}
+.card.交通{background:#fffbeb;border-color:#fde68a}
+.card.交通::before{background:#d97706}
+.card.餐飲{background:#ecfdf5;border-color:#a7f3d0}
+.card.餐飲::before{background:#059669}
+.card.購物{background:#fdf2f8;border-color:#fbcfe8}
+.card.購物::before{background:#db2777}
+
+.card.compact{padding:9px 12px 8px;margin-bottom:7px}
+.card.compact .note,.card.compact .acts,.card.compact .c-top,.card.compact .voucher-strip{display:none}
+.card.compact .title-row{margin-bottom:0}
+.card.compact .title{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.compact .card-emoji{font-size:22px;width:28px}
+.card.detailed-open .note,.card.detailed-open .acts{display:flex}
+
+.c-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:5px;gap:5px;flex-wrap:wrap;padding-top:1px}
+.time{font-weight:800;color:#0f172a;font-size:13px}
+.badge{padding:2px 8px;border-radius:8px;background:rgba(255,255,255,.88);color:#0f172a;border:1px solid rgba(15,23,42,.12);font-weight:700;white-space:nowrap;font-size:11px}
+.price-chip{padding:2px 7px;border-radius:8px;background:#ffffff;color:#047857;border:1px solid #a7f3d0;font-weight:800;font-size:11px;white-space:nowrap}
+.voucher-chip{padding:2px 7px;border-radius:8px;background:#eff6ff;color:#1d4ed8;border:1px solid #93c5fd;font-weight:800;font-size:11px;white-space:nowrap}
+.drive-chip{padding:2px 7px;border-radius:8px;background:#ecfdf5;color:#065f46;border:1px solid #6ee7b7;font-weight:800;font-size:11px;white-space:nowrap;text-decoration:none}
+.pending-sync-chip{padding:2px 7px;border-radius:8px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;font-weight:800;font-size:10.5px;white-space:nowrap}
+
+/* 標題＋右側大 Emoji 圖案 */
+.title-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px;cursor:pointer}
+.title{font-size:16px;font-weight:800;color:#0f172a;line-height:1.38;word-break:break-word;flex:1;min-width:0}
+.card-emoji{font-size:36px;line-height:1;width:44px;text-align:center;flex-shrink:0;user-select:none;filter:drop-shadow(0 1px 1px rgba(15,23,42,.08))}
+.emoji-chip-bar{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.emoji-pick-btn{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:4px 7px;font-size:18px;cursor:pointer;line-height:1.1}
+.emoji-pick-btn.active{background:#dbeafe;border-color:#0284c7;box-shadow:0 0 0 1.5px #0284c7}
+.emoji-cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.emoji-cat-item{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:700}
+.emoji-cat-inp{width:46px;text-align:center;font-size:19px;padding:2px;border:1px solid #94a3b8;border-radius:6px;background:#f8fafc}
+
+.note{font-size:13px;color:#334155;white-space:pre-line;word-break:break-word;line-height:1.45}
+.voucher-strip{display:flex;gap:7px;overflow-x:auto;margin-top:8px;padding-bottom:2px;align-items:center}
+.voucher-thumb{width:66px;height:66px;border-radius:8px;object-fit:cover;border:1.5px solid #93c5fd;cursor:pointer;flex-shrink:0;background:#fff}
+.drive-tile-btn{height:66px;padding:0 11px;border-radius:8px;border:1.5px solid #6ee7b7;background:#ecfdf5;color:#065f46;font-size:11.5px;font-weight:800;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex-shrink:0;white-space:nowrap}
+.acts{margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap}
+.map{background:#ffffff;color:#0f172a;text-decoration:none;padding:5px 9px;border-radius:6px;font-size:11.5px;font-weight:700;border:1px solid #cbd5e1}
+.send-btn{background:#dbeafe;color:#1e3a8a;border:1px solid #93c5fd;padding:5px 8px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;text-decoration:none}
+.send-btn.sent{background:#e2e8f0;color:#475569;border-color:#cbd5e1}
+.swap-btn{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:5px 7px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer}
+.del{background:#fee2e2;color:#b91c1c;border:none;padding:5px 7px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer}
+
+.chk-row{background:#fff;padding:10px 11px;border-radius:10px;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.06);border:1px solid rgba(148,163,184,.25)}
+.chk-row.done .chk-title{opacity:.55;text-decoration:line-through}
+.chk-head{display:flex;align-items:center;gap:8px;cursor:pointer}
+.chk-head input[type="checkbox"]{width:20px;height:20px;accent-color:var(--p);flex-shrink:0}
+.chk-title{font-weight:700;font-size:14.5px;line-height:1.35;word-break:break-word}
+.chk-detail{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed #e2e8f0;font-size:13px;color:#475569}
+.chk-row.open .chk-detail{display:block}
+.chev{font-size:12px;color:#64748b;flex-shrink:0;padding:2px 4px}
+
+.item-icon{width:42px;height:42px;border-radius:8px;object-fit:cover;border:1px solid #cbd5e1;flex-shrink:0;background:#f8fafc;cursor:pointer}
+.sec-zone{background:#fff;border-radius:12px;padding:12px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.sec-zone-hd{display:flex;justify-content:space-between;align-items:center;padding-bottom:7px;margin-bottom:8px;border-bottom:1.5px solid #e2e8f0;font-weight:800;font-size:15px;gap:6px;flex-wrap:wrap}
+.tag-bag{background:#f3e8ff;color:#6b21a8;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700}
+.tag-vis{background:#fef3c7;color:#92400e;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700}
+.tag-price{background:#ecfdf5;color:#047857;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700}
+.tag-consumable{background:#fef3c7;color:#92400e;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700}
+.mini-btn{background:#f1f5f9;color:#1e293b;border:1px solid #cbd5e1;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer}
+
+.core-accordion-bar{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1.5px solid #c4b5fd;border-radius:10px;padding:10px 12px;margin-bottom:10px;cursor:pointer}
+.core-person-group{border:1px solid #cbd5e1;border-radius:9px;margin-bottom:7px;overflow:hidden;background:#f8fafc}
+.core-person-hd{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#e2e8f0;font-weight:800;font-size:13.5px;cursor:pointer}
+.core-item-card{background:#fff;border-top:1px solid #e2e8f0;padding:8px 10px;font-size:12.5px}
+.core-sub-list{margin-top:6px;padding-left:10px;border-left:2px solid #93c5fd;display:flex;flex-direction:column;gap:4px}
+.core-sub-row{display:flex;justify-content:space-between;align-items:center;background:#f8fafc;padding:4px 7px;border-radius:6px;font-size:11.5px;gap:6px}
+
+.gift-hero{background:linear-gradient(135deg,#fff1f2,#fef3c7);border:1.5px solid #fbcfe8;border-radius:12px;padding:11px;margin-bottom:10px}
+.gift-hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.stat-pill{background:#fff;border-radius:10px;padding:8px 10px;border:1px solid #cbd5e1;text-align:center}
+.stat-num{font-size:20px;font-weight:900;line-height:1.15}
+.stat-num.warn{color:#dc2626}
+.stat-num.main{color:#be185d}
+.stat-lbl{font-size:11.5px;font-weight:700;color:#475569;margin-top:2px}
+.people-toggle-btn{width:100%;display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #f9a8d4;border-radius:9px;padding:8px 10px;font-size:12.5px;font-weight:800;color:#9d174d;cursor:pointer}
+.people-detail-wrap{display:none;margin-top:7px}
+.people-detail-wrap.open{display:block}
+.person-row-card{background:#f8fafc;border:1px solid #cbd5e1;border-radius:9px;padding:8px 10px;margin-bottom:6px}
+.person-row-hd{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.person-name{font-size:13.5px;font-weight:800;color:#0f172a}
+.person-items{font-size:12px;color:#334155;margin-top:4px;line-height:1.45}
+
+.cam-box{display:flex;align-items:center;gap:10px;background:#f8fafc;border:1px dashed #94a3b8;border-radius:9px;padding:8px}
+.cam-preview{width:54px;height:54px;border-radius:8px;object-fit:cover;border:1px solid #cbd5e1;background:#fff}
+.voucher-edit-grid{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.voucher-edit-item{position:relative;width:68px;height:68px}
+.voucher-edit-item img{width:100%;height:100%;object-fit:cover;border-radius:8px;border:1px solid #cbd5e1}
+.voucher-del-x{position:absolute;top:-5px;right:-5px;width:20px;height:20px;border-radius:50%;background:#dc2626;color:#fff;border:none;font-size:11px;font-weight:900;cursor:pointer;line-height:1}
+
+.p-card{background:#fff;border-radius:10px;padding:10px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.p-card-hd{display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:6px;font-size:14px}
+.p-card-body{display:none;margin-top:8px}
+.p-card.open .p-card-body{display:block}
+.p-card-body img{width:100%;border-radius:8px;max-height:320px;object-fit:cover;margin-top:4px}
+.member-divider{background:#d1fae5;color:#065f46;font-weight:800;font-size:12.5px;padding:7px 10px;border-radius:8px;margin:10px 0 6px;border-left:4px solid #059669}
+
+.tool-quad-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tool-quad-card{background:#fff;border-radius:16px;padding:13px;min-height:168px;box-shadow:0 3px 10px rgba(15,23,42,.08);border:1.5px solid #fde68a;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:transform .12s}
+.tool-quad-card:active{transform:scale(.98)}
+.tool-q-top{display:flex;justify-content:space-between;align-items:flex-start;gap:4px}
+.tool-q-icon{font-size:28px;line-height:1}
+.tool-q-title{font-size:15px;font-weight:900;color:#0f172a;margin-top:6px;line-height:1.25}
+.tool-q-sub{font-size:12px;color:#475569;margin-top:4px;line-height:1.35}
+.tool-q-foot{font-size:11px;font-weight:800;color:#92400e;background:#fef3c7;border-radius:8px;padding:5px 7px;text-align:center;margin-top:8px}
+
+.gap-hero{background:linear-gradient(135deg,#7c2d12,#ea580c);color:#fff;border-radius:12px;padding:12px;margin-bottom:10px}
+.gap-hero.clean{background:linear-gradient(135deg,#065f46,#059669)}
+.gap-sec-title{font-size:12.5px;font-weight:900;color:#1e3a8a;margin:10px 0 6px;display:flex;justify-content:space-between;align-items:center}
+.gap-card{background:#fff7ed;border:1px solid #fed7aa;border-left:4px solid #ea580c;border-radius:9px;padding:8px 10px;margin-bottom:6px;font-size:12.5px}
+.gap-card.meal{background:#fefce8;border-color:#fde047;border-left-color:#ca8a04}
+.gap-card.prep{background:#eff6ff;border-color:#bfdbfe;border-left-color:#2563eb}
+.gap-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.gap-card-title{font-weight:800;color:#0f172a;line-height:1.35}
+.gap-card-sub{font-size:11.5px;color:#475569;margin-top:3px;line-height:1.35}
+.gap-card-acts{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+
+/* 衝突並排對比視窗 */
+.conflict-box{border:1.5px solid #f59e0b;background:#fffbeb;border-radius:12px;padding:10px;margin-bottom:10px}
+.conflict-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.conflict-side{background:#fff;border:1.5px solid #cbd5e1;border-radius:9px;padding:8px;font-size:12px;display:flex;flex-direction:column;justify-content:space-between}
+.conflict-side.local{border-color:#3b82f6}
+.conflict-side.remote{border-color:#10b981}
+
+.wx-day-strip{display:flex;gap:5px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.wx-day-strip::-webkit-scrollbar{display:none}
+.wx-day-chip{padding:5px 9px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-size:11.5px;font-weight:700;white-space:nowrap;cursor:pointer}
+.wx-day-chip.active{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
+.wx-hero{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#eff6ff,#f0f9ff);border:1px solid #bae6fd;border-radius:12px;padding:12px;margin-bottom:8px}
+.wx-hero.snowy{background:linear-gradient(135deg,#e0f2fe,#ede9fe);border-color:#93c5fd}
+.wx-emoji-big{font-size:44px;line-height:1;flex-shrink:0}
+.wx-temps{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.wx-temp-pill{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:4px 8px;font-size:12px;font-weight:800}
+.wx-alert{padding:7px 10px;border-radius:8px;font-size:12px;font-weight:700;margin-bottom:8px}
+.wx-alert.snow{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
+.wx-alert.clear{background:#dcfce7;color:#166534;border:1px solid #86efac}
+
+.fx-picker-btn{width:100%;display:flex;justify-content:space-between;align-items:center;background:#f8fafc;border:1.5px solid #93c5fd;border-radius:10px;padding:9px 11px;margin-bottom:8px;font-size:13px;font-weight:800;color:#0f172a;cursor:pointer}
+.fx-picker-panel{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:8px;margin-bottom:8px}
+.fx-search-inp{width:100%;padding:7px 9px;border:1px solid #94a3b8;border-radius:8px;font-size:13px;margin-bottom:6px;background:#fff}
+.fx-ccy-list{max-height:150px;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.fx-ccy-row{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:8px;background:#fff;border:1px solid #e2e8f0;font-size:12px;font-weight:700;cursor:pointer;text-align:left}
+.fx-ccy-row.active{background:#dbeafe;border-color:#0284c7;color:#1e3a8a}
+.fx-screen{background:#0f172a;color:#fff;border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.fx-rate-line{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#93c5fd;margin-bottom:4px;gap:6px}
+.fx-rate-input{width:82px;background:#1e293b;color:#fde68a;border:1px solid #475569;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:800;text-align:right}
+.fx-src-val{font-size:22px;font-weight:900;text-align:right;letter-spacing:.3px;overflow-x:auto;white-space:nowrap}
+.fx-hkd-val{font-size:16px;font-weight:800;color:#34d399;text-align:right;margin-top:2px}
+.fx-keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.fx-key{padding:11px 6px;border-radius:9px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:16px;font-weight:800;cursor:pointer;touch-action:manipulation}
+.fx-key:active{background:#dbeafe}
+.fx-key.fn{background:#e2e8f0;color:#1e3a8a;font-size:13px}
+.fx-key.clr{background:#fee2e2;color:#b91c1c;border-color:#fca5a5;font-size:13px}
+
+.fin-hero{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;border-radius:12px;padding:13px;margin-bottom:10px}
+.fin-bar-row{margin-bottom:8px}
+.fin-bar-hd{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:3px}
+.fin-track{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.fin-fill{height:100%;border-radius:99px}
+.fin-item-row{display:flex;justify-content:space-between;align-items:center;padding:7px 8px;border-bottom:1px solid #f1f5f9;font-size:12px;gap:8px}
+.fin-item-row:last-child{border-bottom:none}
+
+.bp-card{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 4px 12px rgba(15,23,42,.2)}
+.bp-route{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:800;margin:8px 0}
+.bp-meta{display:flex;justify-content:space-between;font-size:12px;opacity:.9;border-top:1px dashed rgba(255,255,255,.35);padding-top:8px;margin-top:8px}
+.emer-card{background:#fff8f8;border-radius:12px;padding:12px;border:1px solid #fecaca;border-left:4px solid #dc2626}
+
+/* 雙層底部 Dock */
+.bottom-dock{position:fixed;bottom:0;left:0;right:0;background:#eef2f6;border-top:1.5px solid #cbd5e1;z-index:160;box-shadow:0 -3px 12px rgba(15,23,42,.1)}
+.dock-date-strip{display:flex;overflow-x:auto;background:#f8fafc;padding:6px 8px;gap:6px;border-bottom:1px solid #e2e8f0;align-items:center}
+.dock-date-strip::-webkit-scrollbar{display:none}
+.tab{padding:7px 13px;border-radius:14px;font-size:13px;font-weight:800;white-space:nowrap;background:#fff;color:#475569;border:1px solid #cbd5e1;cursor:pointer}
+.tab.active{background:var(--p);color:#fff;border-color:var(--p)}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:6px 7px 8px;max-width:740px;margin:0 auto}
+.nav-item{text-align:center;padding:7px 2px;min-height:54px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap;border:1.5px solid transparent;transition:transform .1s}
+.nav-item:active{transform:scale(.96)}
+.nav-item .nav-ico{font-size:17px;line-height:1.05}
+
+.nav-itin{background:#dbeafe;color:#1e3a8a;border-color:#93c5fd}
+.nav-lug{background:#ede9fe;color:#5b21b6;border-color:#c4b5fd}
+.nav-gift{background:#fce7f3;color:#9d174d;border-color:#f9a8d4}
+.nav-photo{background:#d1fae5;color:#065f46;border-color:#6ee7b7}
+.nav-tools{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+
+.nav-item.active.nav-itin{background:#1e3a8a;color:#fff;border-color:#1e3a8a;box-shadow:0 2px 6px rgba(30,58,138,.3)}
+.nav-item.active.nav-lug{background:#6d28d9;color:#fff;border-color:#6d28d9;box-shadow:0 2px 6px rgba(109,40,217,.3)}
+.nav-item.active.nav-gift{background:#be185d;color:#fff;border-color:#be185d;box-shadow:0 2px 6px rgba(190,24,93,.3)}
+.nav-item.active.nav-photo{background:#047857;color:#fff;border-color:#047857;box-shadow:0 2px 6px rgba(4,120,87,.3)}
+.nav-item.active.nav-tools{background:#b45309;color:#fff;border-color:#b45309;box-shadow:0 2px 6px rgba(180,83,9,.3)}
+
+.float-fab{position:fixed;right:14px;bottom:118px;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#1e3a8a,#0284c7);color:#fff;border:2px solid #fff;box-shadow:0 6px 18px rgba(30,58,138,.38);font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:175;cursor:pointer;touch-action:none;user-select:none}
+.float-fab.dragging{transform:scale(1.08);box-shadow:0 10px 24px rgba(15,23,42,.45)}
+
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.56);z-index:200;align-items:center;justify-content:center;padding:14px}
+.modal.open{display:flex}
+.m-box{background:#fff;border-radius:14px;padding:16px;width:100%;max-width:460px;max-height:88vh;overflow-y:auto}
+.fld{margin-bottom:10px}.fld label{display:block;font-size:12px;font-weight:600;margin-bottom:3px;color:#64748b}
+.fld input,.fld select,.fld textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:7px;font-size:14px}
+.m-btns{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.perm-row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:6px;font-size:12px}
+.toast-msg{position:fixed;bottom:146px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:8px 14px;border-radius:20px;font-size:12px;font-weight:700;z-index:300;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
+.toast-msg.show{opacity:1}
+.touch-ghost{position:fixed;pointer-events:none;z-index:999;background:#fffbeb;border:2px solid #f59e0b;border-radius:8px;padding:7px 9px;font-size:11px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.22);max-width:150px;left:0;top:0}
+.hidden{display:none!important}
+</style>
+  </head>
+  <body class="theme-itin">
+    <header>
+      <div class="h-top">
+        <div class="h-title-wrap">
+          <h1>❄️ 2026 日本滑雪溫泉之旅</h1>
+          <div class="sub" id="st">Google Sheet 雲端主導同步 · 就緒</div>
+        </div>
+        <div class="h-right-acts">
+          <button class="btn gap-pill" id="gapBtn" onclick="openGapAssistantModal()">⚠️ 尚欠 0 項</button>
+          <button class="btn finance-pill" id="financeBtn" onclick="openFinanceModal()">💰 總支出</button>
+          <button class="btn status-pill" id="lockBtn" onclick="openSettingsModal()">⚙️ 設定</button>
+        </div>
+      </div>
+      <div class="bar-grid" id="headerBarGrid">
+        <button class="btn" id="poolBtn" onclick="togglePool()">🗂️ 後備詞</button>
+        <button class="btn" id="compactBtn" onclick="toggleCompact()">🗂️ 精簡卡</button>
+        <button class="btn" id="syncBtn" onclick="syncNow(false)">🔄 立即同步</button>
+      </div>
+    </header>
+    <div class="photo-mode-bar hidden" id="photoModeBar">
+      <button class="wx-btn on" id="pmByPerson" onclick="setPhotoViewMode('byPerson')">👤 掃某人全部相</button>
+      <button class="wx-btn" id="pmByDate" onclick="setPhotoViewMode('byDate')">📅 揀日收齊全家相</button>
+      <button class="wx-btn" id="pmAll" onclick="setPhotoViewMode('all')">🗂️ 全部相片</button>
+      <button class="wx-btn" onclick="copyPhotoList()">📋 複製檔名</button>
+    </div>
+    <div class="filter-bar hidden" id="photoFilters">
+      <select id="fWho" onchange="render()">
+        <option value="👨 Raymond">👨 Raymond</option>
+        <option value="👧 Zelda">👧 Zelda</option>
+        <option value="👩 Jennifer">👩 Jennifer</option>
+      </select>
+      <select id="fLoc" onchange="render()">
+        <option value="全部">全部地點</option>
+      </select>
+    </div>
+    <div class="box" id="mainBox">
+    </div>
+    <div class="toast-msg" id="toastMsg">
+    </div>
+    <button class="float-fab" id="floatFab" title="輕撳新增／撳實拖拉移動">＋</button>
+    <div class="bottom-dock">
+      <div class="dock-date-strip" id="dateTabs">
+      </div>
+      <div class="nav">
+        <div class="nav-item nav-itin active" onclick="switchSec('itin',this)">
+          <span class="nav-ico">📅</span>
+          <span>行程</span>
+        </div>
+        <div class="nav-item nav-lug" onclick="switchSec('行李',this)">
+          <span class="nav-ico">🧳</span>
+          <span>行李</span>
+        </div>
+        <div class="nav-item nav-gift" onclick="switchSec('gift_shop',this)">
+          <span class="nav-ico">🎁</span>
+          <span>手信/購物</span>
+        </div>
+        <div class="nav-item nav-photo" onclick="switchSec('photo',this)">
+          <span class="nav-ico">📸</span>
+          <span>相簿</span>
+        </div>
+        <div class="nav-item nav-tools" onclick="switchSec('tools',this)">
+          <span class="nav-ico">🧰</span>
+          <span>實用</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal" id="modal">
+      <div class="m-box" id="mContent">
+      </div>
+    </div>
+    <script>
+const API="https://script.google.com/macros/s/AKfycbzpEudJLw8uMdT07CgNv2N5P7r5O6P9__qC94lNmkBPYhD_g68csSDGjHasaESEsYza/exec";
+const PASS="1223";
+const CACHE_KEY="jp2026_cache_final_v18";
+const LUGGAGE_OWNERS=["Raymond","Jennifer","Zelda","共用"];
+const VIS_OPTIONS=["ALL","Raymond","Jennifer","Zelda","HIDDEN"];
+const PHOTO_MEMBER_ORDER=["👨 Raymond","👧 Zelda","👩 Jennifer"];
+
+/* 預設卡片分類圖案 */
+const DEFAULT_CAT_EMOJIS={
+  "景點":"🏯",
+  "餐飲":"🍽️",
+  "住宿":"🏡",
+  "交通":"🚗",
+  "航班":"✈️",
+  "購物":"🛍️"
+};
+
+const QUICK_CARD_EMOJIS=[
+  "AUTO","NONE",
+  "🚗","🚄","🚌","✈️","🚕",
+  "🏡","🏨","♨️",
+  "🏯","⛷️","🎿","🚠","🗼","🎡","🛍️",
+  "🍣","🥩","🦀","🍜","🍲","☕"
+];
+
+const CURRENCY_CATALOG=[
+  {code:"JPY",name:"日圓",flag:"🇯🇵",defaultRate:0.051},
+  {code:"KRW",name:"韓圜 / 韓幣",flag:"🇰🇷",defaultRate:0.0057},
+  {code:"TWD",name:"台幣 / 臺幣",flag:"🇹🇼",defaultRate:0.242},
+  {code:"CNY",name:"人民幣",flag:"🇨🇳",defaultRate:1.080},
+  {code:"THB",name:"泰銖",flag:"🇹🇭",defaultRate:0.225},
+  {code:"USD",name:"美元",flag:"🇺🇸",defaultRate:7.780},
+  {code:"EUR",name:"歐元",flag:"🇪🇺",defaultRate:8.420},
+  {code:"GBP",name:"英鎊",flag:"🇬🇧",defaultRate:9.920},
+  {code:"SGD",name:"新加坡元",flag:"🇸🇬",defaultRate:5.810},
+  {code:"AUD",name:"澳元",flag:"🇦🇺",defaultRate:5.120},
+  {code:"MOP",name:"澳門幣",flag:"🇲🇴",defaultRate:0.971}
+];
+
+function getCurrencyMeta(code){
+  const upper=String(code||"JPY").toUpperCase();
+  const found=CURRENCY_CATALOG.find(c=>c.code===upper);
+  if(found)return found;
+  return {code:upper,name:upper,flag:"💱",defaultRate:1};
+}
+
+function makeSamplePhotoDataUri(label, bg1, bg2){
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs><rect width="600" height="360" fill="url(#g)"/><text x="300" y="165" font-size="28" font-family="sans-serif" fill="#ffffff" text-anchor="middle" font-weight="bold">${label}</text><text x="300" y="210" font-size="16" font-family="sans-serif" fill="#e2e8f0" text-anchor="middle">2026 日本滑雪溫泉之旅（示範相片）</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+
+const DEF_PHOTOS=[
+  {idx:501,d:"12/24 (四)",who:"👨 Raymond",loc:"淺草／台場",fname:"DSC_1001_Raymond.jpg",img:makeSamplePhotoDataUri("Raymond · 淺草／台場","#1e3a8a","#0284c7"),vis:"ALL"},
+  {idx:502,d:"12/24 (四)",who:"👧 Zelda",loc:"淺草／台場",fname:"IMG_2001_Zelda.jpg",img:makeSamplePhotoDataUri("Zelda · 淺草／台場","#be185d","#f472b6"),vis:"ALL"},
+  {idx:503,d:"12/24 (四)",who:"👩 Jennifer",loc:"淺草／台場",fname:"IMG_3001_Jennifer.jpg",img:makeSamplePhotoDataUri("Jennifer · 淺草／台場","#047857","#34d399"),vis:"ALL"},
+  {idx:504,d:"12/27 (日)",who:"👨 Raymond",loc:"藏王樹冰",fname:"DSC_1045_Zao.jpg",img:makeSamplePhotoDataUri("Raymond · 藏王樹冰","#0369a1","#38bdf8"),vis:"ALL"},
+  {idx:505,d:"12/29 (二)",who:"👧 Zelda",loc:"草津溫泉",fname:"IMG_2088_Kusatsu.jpg",img:makeSamplePhotoDataUri("Zelda · 草津溫泉","#7c3aed","#a78bfa"),vis:"ALL"}
+];
+
+const DEF=[
+  ["12/23 (三)","14:15","香港航空 HX610 飛往東京成田","航班","14:15 香港出發 → 東京成田",""],
+  ["12/23 (三)","20:00","成田機場晚餐（出關後先食再返酒店）","餐飲","19:25 抵達成田機場，約 20:00 出關後先在機場食晚餐，食飽再搭車返 Dormy Inn EXPRESS 淺草","¥4,500"],
+  ["12/23 (三)","22:10","Dormy Inn EXPRESS 淺草","住宿","入住及淺草周邊散步",""],
+  ["12/24 (四)","11:15","R.O.STAR 豐洲 / 台場行程","餐飲","11:15 訂位；下午 Aqua City 台場","¥3,200"],
+  ["12/24 (四)","16:00","新宿 Sport Depot 旗艦店","購物","下午台場後往新宿 Sport Depot 採購，再返淺草",""],
+  ["12/24 (四)","20:00","まるごと北海道 浅草本店","餐飲","Retty已訂位｜3人｜桌席｜預約編號：904232574","¥14,000"],
+  ["12/25 (五)","10:00","前往仙台 (東北新幹線)","交通","上野乘新幹線往仙台","¥32,000"],
+  ["12/25 (五)","15:00","Dormy Inn 仙台 ANNEX","住宿","Booking.com (12/25-26)，午餐牛舌",""],
+  ["12/25 (五)","19:00","うまい鮨勘 国分町 総本店","餐飲","已預約 3人吧台禁煙位，預約編號 SEAD96032","¥15,000"],
+  ["12/26 (六)","09:00","Toyota Rent a Car 宮城取車","交通","仙台本町取車(雪胎4WD)往藏王","¥48,000"],
+  ["12/26 (六)","15:00","上山溫泉 富士屋旅館別館","住宿","傳統溫泉旅館一泊二食",""],
+  ["12/27 (日)","09:30","藏王溫泉滑雪場 / 樹冰纜車","景點","全日滑雪及看樹冰；中午藏王纜車山頂站餐廳","¥24,000"],
+  ["12/28 (一)","10:00","自駕前往群馬草津溫泉","交通","途經會津若松 Nakajima 醬汁豬扒飯，雪地小心駕駛","¥6,000","♨️"],
+  ["12/28 (一)","15:00","草津溫泉 大東館","住宿","湯畑正對面，晚上逛湯畑",""],
+  ["12/29 (二)","10:00","草津國際滑雪場 / 西之河原","景點","親子玩雪浸溫泉；中午天狗山 Rest House","¥18,000"],
+  ["12/30 (三)","14:00","池袋還車（Toyota Rent-a-Car）","交通","先返東京放低行李，約 14:00 池袋還車",""],
+  ["12/30 (三)","18:30","六本木 Hills 燈飾 & 東京鐵塔","景點","櫸坂通賞燈飾夜景",""],
+  ["12/30 (三)","19:30","俺の焼肉 浅草","餐飲","HotPepper已訂位｜3人｜桌席禁煙位","¥28,000"],
+  ["12/31 (四)","11:00","銀座 / 新宿購物及跨年","景點","百貨採購迎接2027",""],
+  ["12/31 (四)","19:30","しゃぶしゃぶ但馬屋 浅草ROX・3G店","餐飲","已訂位｜SEA981666","¥22,000"],
+  ["01/01 (五)","10:00","Outlet 購物 / 親子活動","景點","元旦購物及午餐",""],
+  ["01/01 (五)","19:00","東京元旦晚餐","餐飲","確認元旦照常營業及預約","¥16,000"],
+  ["01/02 (六)","15:25","香港航空 HX609 返回香港","航班","15:25 成田出發 → 19:45 抵港",""]
+];
+
+const TRIP_DAYS=[...new Set(DEF.map(r=>r[0]))];
+
+const DEFAULT_PREP_TASKS=[
+  {id:"prep_ins",title:"購買全家旅遊保險（確認包消遣性滑雪保障）",sub:"Raymond / Jennifer / Zelda 三人保單"},
+  {id:"prep_sim",title:"購買／設定日本上網 SIM 卡或 eSIM（自駕導航必備）",sub:"確保 Google Maps / 聯絡暢通"},
+  {id:"prep_vjw",title:"出發前 6 小時完成 Visit Japan Web 入境及海關申報",sub:"三人各自產生 QR Code 截圖"},
+  {id:"prep_idp",title:"確認實體香港正式駕駛執照 ＋ 國際駕駛許可證（IDP）",sub:"12/26 仙台取車必須出示正本"},
+  {id:"prep_yen",title:"兌換日圓現金（溫泉旅館入湯稅／小店／停車場）",sub:"建議備足 ¥50,000–¥80,000 現金"}
+];
+
+const WEATHER_FORECAST={
+  "12/23 (三)":{area:"東京・淺草",icon:"☀️",snowy:false,snowStatus:"無風雪",summary:"冬日晴朗微涼，適合抵達與淺草散步",high:11,low:3,wear:"羽絨／大衣＋薄冷衫，傍晚機場及淺草風涼。"},
+  "12/24 (四)":{area:"東京・豐洲／台場／新宿",icon:"⛅",snowy:false,snowStatus:"無風雪",summary:"大致晴朗多雲，海邊（台場）風稍大",high:10,low:3,wear:"保暖外套＋防風層，台場海旁留意體感溫度。"},
+  "12/25 (五)":{area:"宮城・仙台市區",icon:"⛅",snowy:false,snowStatus:"偶有零星飄雪",summary:"市區多雲為主，東北氣溫明顯較低",high:6,low:-1,wear:"厚羽絨＋冷帽＋手套，注意路面局部結霜。"},
+  "12/26 (六)":{area:"山形・上山溫泉／藏王山麓",icon:"🌨️",snowy:true,snowStatus:"有飄雪／山區雪勢",summary:"山區有飄雪，自駕往藏王需留意雪胎與路況",high:3,low:-4,wear:"防水雪褸＋保暖中層＋雪地防滑鞋＋手套。"},
+  "12/27 (日)":{area:"山形・藏王溫泉滑雪場／樹冰",icon:"❄️",snowy:true,snowStatus:"有大雪／滑雪場降雪",summary:"滑雪場降雪明顯，山頂纜車風雪較大，注意能見度",high:0,low:-7,wear:"全套滑雪裝備＋面罩/頸套＋暖包，留意纜車營運公告。"},
+  "12/28 (一)":{area:"會津若松 → 群馬・草津溫泉",icon:"🌨️",snowy:true,snowStatus:"山路有飄雪",summary:"跨縣自駕經山區，留意雪地行車距離與溫泉街寒意",high:4,low:-3,wear:"防風防水外套＋保暖褲，湯畑夜逛加頸套。"},
+  "12/29 (二)":{area:"群馬・草津國際滑雪場／西之河原",icon:"❄️",snowy:true,snowStatus:"有降雪／高山寒冷",summary:"草津高原降雪冷冽，適合玩雪後浸溫泉暖身",high:2,low:-5,wear:"滑雪／雪地全套保暖＋多帶替換襪及暖包。"},
+  "12/30 (三)":{area:"東京・池袋／六本木",icon:"☀️",snowy:false,snowStatus:"無風雪",summary:"返抵東京晴朗乾燥，晚間六本木燈飾清冷",high:10,low:3,wear:"大衣／羽絨＋圍巾，晚間賞燈飾注意保暖。"},
+  "12/31 (四)":{area:"東京・銀座／新宿",icon:"☀️",snowy:false,snowStatus:"無風雪",summary:"晴朗乾爽，適合市區逛街與跨年安排",high:10,low:2,wear:"保暖外套＋舒服行路鞋，跨年夜偏涼。"},
+  "01/01 (五)":{area:"東京・Outlet／市區",icon:"⛅",snowy:false,snowStatus:"無風雪",summary:"元旦大致晴朗，日間氣溫尚可，入夜轉涼",high:9,low:2,wear:"洋蔥式穿搭，方便室內外商場切換。"},
+  "01/02 (六)":{area:"東京成田 → 香港",icon:"☀️",snowy:false,snowStatus:"無風雪",summary:"出發回港天氣晴朗，預留充足時間往成田機場",high:10,low:3,wear:"輕便保暖外套，方便機艙與抵港後穿脫。"}
+};
+
+const DEFAULT_RECIPIENTS=["外母","阿媽","外父","同事","小太陽","Zelda","Jennifer","Raymond"];
+
+const DEF_LIST=[
+  {idx:101,type:"行李",who:"共用",item:"護照 / 國際車牌 / 車牌",note:"隨身袋",price:"",consumable:false,done:false,thumb:"",vis:"ALL"},
+  {idx:102,type:"行李",who:"Raymond",item:"滑雪手套 / 雪鏡 / 頸套",note:"藏王／草津滑雪（Raymond）",price:"",consumable:false,done:false,thumb:"",vis:"ALL"},
+  {idx:1021,type:"行李",who:"Jennifer",item:"滑雪手套 / 雪鏡 / 頸套",note:"藏王／草津滑雪（Jennifer）",price:"",consumable:false,done:false,thumb:"",vis:"ALL"},
+  {idx:1022,type:"行李",who:"Zelda",item:"滑雪手套 / 雪鏡 / 頸套",note:"藏王／草津滑雪（Zelda）",price:"",consumable:false,done:false,thumb:"",vis:"ALL"},
+  {idx:103,type:"行李",who:"共用",item:"雪地防滑鞋 / 暖包",note:"防水防滑",price:"",consumable:true,done:false,thumb:"",vis:"ALL"},
+  {idx:104,type:"行李",who:"Raymond",item:"Nikon Zfc 相機 + 充電器",note:"連記憶卡",price:"",consumable:false,done:false,thumb:"",vis:"ALL"},
+  {idx:105,type:"行李",who:"Zelda",item:"Rilakkuma",note:"1 隻",price:"",consumable:false,done:false,thumb:"",vis:"ALL"},
+  {idx:201,type:"手信",who:"外母",luggageOwner:"Jennifer",item:"東京站 / 機場禮盒",note:"買畀外母，入 Jennifer 行李",price:"¥3,500",consumable:false,done:false,thumb:"",vis:"ALL"},
+  {idx:202,type:"手信",who:"小太陽",luggageOwner:"Raymond",item:"小太陽手信",note:"1 份",price:"",consumable:false,done:false,thumb:"",vis:"ALL"},
+  {idx:301,type:"購物",who:"外母",luggageOwner:"Jennifer",item:"手袋",note:"買畀外母，歸入 Jennifer 行李",price:"¥12,000",consumable:false,done:false,thumb:"",vis:"ALL"},
+  {idx:302,type:"購物",who:"Raymond",luggageOwner:"Raymond",item:"新宿 Sport Depot 滑雪裝備",note:"12/24 採購",price:"¥18,000",consumable:false,done:false,thumb:"",vis:"ALL"},
+  {idx:303,type:"購物",who:"Zelda",luggageOwner:"Zelda",item:"Uniqlo 淺草刺繡布袋",note:"12/24 朝早訂製下晝取",price:"¥2,990",consumable:false,done:false,thumb:"",vis:"ALL"}
+];
+
+const CORE_LUGGAGE=[
+  {id:"core-1",who:"Raymond",item:"護照 / 個人隨身物品",note:"必帶底線",subs:[]},
+  {
+    id:"core-cam",who:"Raymond",item:"相機主機（Nikon Zfc / Z6 II）",note:"攝影器材套裝",
+    subs:[
+      {id:"sub-1",name:"鏡頭（定焦／變焦）",qty:"2 支"},
+      {id:"sub-2",name:"相機電池",qty:"3 粒"},
+      {id:"sub-3",name:"雙槽充電器",qty:"1 個"},
+      {id:"sub-4",name:"USB-C 充電線",qty:"2 條"},
+      {id:"sub-5",name:"SD 記憶卡",qty:"3 張"}
+    ]
+  },
+  {id:"core-2",who:"Jennifer",item:"護照 / 個人隨身物品",note:"必帶底線",subs:[]},
+  {id:"core-3",who:"Zelda",item:"護照 / 個人隨身物品 / 兒童必備",note:"必帶底線",subs:[]}
+];
+
+const DEFAULT_POOL=[
+  {id:"p1",title:"博品館 TOY PARK 銀座本店",cat:"景點",time:"15:00",note:"銀座順路｜8歲女兒親子玩具精品",price:""},
+  {id:"p2",title:"銀座三越／松屋 銀座百貨",cat:"購物",time:"13:30",note:"銀座候補｜女裝及手信採購",price:""},
+  {id:"p3",title:"GINZA SIX 銀座",cat:"購物",time:"15:30",note:"銀座候補｜精品及生活選物",price:""},
+  {id:"p4",title:"伊東屋 Itoya 銀座本店",cat:"購物",time:"14:30",note:"銀座候補｜文具及精品",price:""},
+  {id:"p5",title:"北海道めんこい鍋 くまちゃん温泉（小熊火鍋）",cat:"餐飲",time:"13:30",note:"澀谷宮益坂｜小熊湯底火鍋",price:""},
+  {id:"p6",title:"Sanrio Puroland（三麗鷗彩虹樂園）",cat:"景點",time:"10:30",note:"室內親子備案｜適合8歲女兒",price:""},
+  {id:"p7",title:"銀座／新宿 天婦羅或老字號鰻魚飯",cat:"餐飲",time:"19:00",note:"晚餐候選",price:""}
+];
+
+const DEFAULT_SETTINGS={
+  familyLockMode:false,
+  viewerRole:"ALL",
+  hideGiftsForNonAdmin:false,
+  lockDelItin:true,
+  lockDelLuggage:false,
+  lockEditCore:true,
+  lockDelOtherPhotos:true,
+  showCardEmoji:true,
+  smartKeywordEmoji:true,
+  catEmojis:{...DEFAULT_CAT_EMOJIS}
+};
+
+function getInitialSmartDate(){
+  const now=new Date();
+  const mm=String(now.getMonth()+1).padStart(2,"0");
+  const dd=String(now.getDate()).padStart(2,"0");
+  const shortMD=`${mm}/${dd}`;
+  const matched=TRIP_DAYS.find(d=>d.startsWith(shortMD));
+  if(matched)return matched;
+  return "全部";
+}
+
+let db={
+  itin:[],
+  list:[],
+  photo:[...DEF_PHOTOS],
+  pool:[],
+  coreLuggage:[...CORE_LUGGAGE],
+  recipients:[...DEFAULT_RECIPIENTS],
+  settings:{...DEFAULT_SETTINGS},
+  cardEmojisByKey:{},
+  lockedTimesByKey:{},
+  driveUrlsByKey:{},
+  fxRates:{JPY:{rate:0.051,source:"預設快取匯率"},KRW:{rate:0.0057,source:"預設快取匯率"}},
+  customCurrencies:[],
+  dismissedGaps:{},
+  customPrepTasks:[],
+  pendingDeletes:[]
+};
+let sec="itin", selDate=getInitialSmartDate(), wxDay=TRIP_DAYS[0];
+let fxCcy="JPY", fxInput="1000", fxPickerOpen=false, fxSearchQuery="", activeToolModal=null;
+let finFilterCat="ALL", gapDismissedExpanded=false;
+let isAdmin=true, compactMode=false, poolOpen=false, showGiftPrices=false, luggagePerson="全部";
+let photoViewMode="byPerson";
+let corePanelOpen=false, coreExpandedPerson="Raymond", giftPeopleExpanded=false;
+let openRows={};
+let autoSyncTimer=null;
+let debouncePushTimer=null;
+let isSyncing=false;
+let pendingConflicts=[];
+let dragPayload=null;
+let draftThumbData="";
+let draftItinVouchers=[];
+let toastTimer=null;
+
+function makeClientUid(prefix="id"){
+  return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2,7)}`;
+}
+
+function getCardKey(x){
+  return `${x.d||""}|${x.title||""}`;
+}
+
+function normalizeExternalUrl(u){
+  const s=String(u||"").trim();
+  if(!s)return "";
+  if(/^https?:\/\//i.test(s))return s;
+  if(/^(drive\.google\.com|docs\.google\.com)/i.test(s))return "https://"+s;
+  return s;
+}
+
+function resolveItinCardEmoji(x){
+  const s=db.settings||DEFAULT_SETTINGS;
+  if(s.showCardEmoji===false)return "";
+  const explicit=x.emoji || (db.cardEmojisByKey && db.cardEmojisByKey[getCardKey(x)]) || "";
+  if(explicit==="NONE")return "";
+  if(explicit)return explicit;
+
+  const catMap={...DEFAULT_CAT_EMOJIS,...(s.catEmojis||{})};
+  if(s.smartKeywordEmoji!==false){
+    const txt=`${x.title||""}`;
+    if(/溫泉|湯畑/.test(txt) && x.cat==="交通")return "♨️";
+    if(/新幹線/.test(txt))return "🚄";
+  }
+  return catMap[x.cat]||"";
+}
+
+function isZeldaReadOnlyItin(){
+  return Boolean(db.settings && db.settings.viewerRole==="Zelda");
+}
+
+function showToast(msg){
+  const el=document.getElementById("toastMsg");
+  if(!el)return;
+  el.innerText=msg;
+  el.classList.add("show");
+  if(toastTimer)clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove("show"),2300);
+}
+
+function setSyncStatus(text){
+  const el=document.getElementById("st");
+  if(el)el.innerText=text;
+}
+
+function makeItinFingerprint(x){
+  return [x.d||"", fmtTime(x.t||""), x.title||"", x.cat||"", x.note||"", x.price||"", x.driveUrl||""].join("||");
+}
+function makeListFingerprint(x){
+  return [x.type||"", x.item||"", x.note||"", x.done?"1":"0", x.who||"", x.price||""].join("||");
+}
+
+function markItinPending(item, prevSnapshot){
+  if(!item._baseSnapshot && prevSnapshot)item._baseSnapshot=prevSnapshot;
+  item._pendingSync=true;
+  item._dirty=false;
+  scheduleAutoPush();
+}
+
+function markListPending(item, prevSnapshot){
+  if(!item._baseSnapshot && prevSnapshot)item._baseSnapshot=prevSnapshot;
+  item._pendingSync=true;
+  item._dirty=false;
+  scheduleAutoPush();
+}
+
+function scheduleAutoPush(){
+  setSyncStatus("⏳ 偵測到改動，準備自動上傳雲端...");
+  if(debouncePushTimer)clearTimeout(debouncePushTimer);
+  debouncePushTimer=setTimeout(()=>{
+    syncNow(true);
+  }, 1200);
+}
+
+function toggleRowOpen(key){
+  openRows[key]=!openRows[key];
+  render();
+}
+
+function computeSmartGaps(){
+  const rawGaps=[];
+  const bookedRegex=/已買|已訂|預約編號|確認號|取車號|訂單號|booked|confirmed|voucher|ticketed|e-ticket/i;
+  const cancelRegex=/未買|未訂|取消|cancelled|canceled|待訂/i;
+
+  function isMarkedBooked(text){
+    const s=String(text||"");
+    if(cancelRegex.test(s))return false;
+    return bookedRegex.test(s);
+  }
+
+  (db.itin||[]).forEach(x=>{
+    const fullText=`${x.title||""} ${x.note||""}`;
+    const hasVoucher=(Array.isArray(x.vouchers) && x.vouchers.length>0) || Boolean(x.driveUrl);
+    const booked=isMarkedBooked(fullText);
+
+    if(/新幹線|shinkansen/i.test(fullText) && !booked){
+      rawGaps.push({
+        id:`ticket_shinkansen_${x.uid||x.idx}`,
+        kind:"ticket",
+        day:x.d,
+        itinIdx:x.idx,
+        title:`🚄 ${x.d} ${x.title} — 確認車票購買狀態`,
+        sub:"系統偵測到乘搭新幹線，但備註未寫「已買／預約編號」（若有新幹線 e-ticket 可上載憑證或加備註）"
+      });
+    }
+
+    if(/成田/i.test(fullText) && x.cat==="航班"){
+      const isArrival=/飛往東京成田|抵達成田/i.test(fullText);
+      const railKeywords=/skyliner|n'ex|nex|利木津|機場快線|access/i;
+      const sameDayHasAirportTrain=(db.itin||[]).some(other=>other.d===x.d && railKeywords.test(`${other.title||""} ${other.note||""}`) && isMarkedBooked(`${other.title||""} ${other.note||""}`));
+      if(!sameDayHasAirportTrain && !booked){
+        rawGaps.push({
+          id:`ticket_airport_${isArrival?"arr":"dep"}_${x.d}`,
+          kind:"ticket",
+          day:x.d,
+          itinIdx:x.idx,
+          title:`🚆 ${x.d} ${isArrival?"成田機場 → 淺草市區":"市區 → 成田機場"} 車票／交通確認`,
+          sub:"Skyliner / 京成 Access 特急 / 利木津巴士（建議事先購票或確認班次時間）"
+        });
+      }
+    }
+
+    if(/toyota\s*rent|取車|租車/i.test(fullText) && !/還車/i.test(x.title||"") && !booked && !hasVoucher){
+      rawGaps.push({
+        id:`ticket_car_${x.uid||x.idx}`,
+        kind:"ticket",
+        day:x.d,
+        itinIdx:x.idx,
+        title:`🚗 ${x.d} ${x.title} — 上載租車確認單／填預約號`,
+        sub:"確認 4WD 雪胎規格、取車時間及上載確認信截圖"
+      });
+    }
+
+    if(/纜車|滑雪場/i.test(fullText) && !booked && !hasVoucher){
+      rawGaps.push({
+        id:`ticket_ski_${x.uid||x.idx}`,
+        kind:"ticket",
+        day:x.d,
+        itinIdx:x.idx,
+        title:`🚠 ${x.d} ${x.title} — 纜車券／滑雪套票確認`,
+        sub:"確認網上預購優惠票或現場購票安排"
+      });
+    }
+
+    if(/puroland|樂園|迪士尼|teamlab|展望台/i.test(fullText) && !booked && !hasVoucher){
+      rawGaps.push({
+        id:`ticket_park_${x.uid||x.idx}`,
+        kind:"ticket",
+        day:x.d,
+        itinIdx:x.idx,
+        title:`🎟️ ${x.d} ${x.title} — 入場門票／預約通行證`,
+        sub:"備註未標記「已買／預約編號」，建議提前預訂避免滿額"
+      });
+    }
+
+    if(x.cat==="餐飲" && /留意.*訂位|確認.*營業|待訂/i.test(fullText) && !/已訂位|已預約/i.test(fullText)){
+      rawGaps.push({
+        id:`ticket_dining_${x.uid||x.idx}`,
+        kind:"ticket",
+        day:x.d,
+        itinIdx:x.idx,
+        title:`🍽️ ${x.d} ${x.title} — 餐廳訂位確認`,
+        sub:x.note||"請確認餐廳營業時間並完成網上預約"
+      });
+    }
+  });
+
+  TRIP_DAYS.forEach((day, dIdx)=>{
+    const dayItems=(db.itin||[]).filter(x=>x.d===day);
+    const dayAllText=dayItems.map(x=>`${x.title||""} ${x.note||""}`).join(" ");
+    const prevDayItems=dIdx>0?(db.itin||[]).filter(x=>x.d===TRIP_DAYS[dIdx-1]):[];
+    const prevHasHalfBoard=prevDayItems.some(x=>/一泊二食/i.test(`${x.title||""} ${x.note||""}`));
+    const todayHasHalfBoard=dayItems.some(x=>/一泊二食/i.test(`${x.title||""} ${x.note||""}`));
+    const todayHasBreakfast=prevHasHalfBoard || /早餐|dormy\s*inn/i.test(dayAllText);
+
+    const isDepartureDay=day.startsWith("12/23");
+    const isReturnDay=day.startsWith("01/02");
+    const hasLunch=dayItems.some(x=>{
+      const txt=`${x.title||""} ${x.note||""}`;
+      if(/午餐|中午|lunch|nakajima|r\.o\.star|rest\s*house/i.test(txt))return true;
+      if(x.cat==="餐飲"){
+        const hr=parseInt(String(x.t||"12").split(":")[0],10);
+        return hr>=11 && hr<=15;
+      }
+      return false;
+    });
+    if(!isDepartureDay && !isReturnDay && !hasLunch){
+      rawGaps.push({
+        id:`meal_lunch_${day}`,
+        kind:"meal",
+        day,
+        title:`🍜 ${day} 午餐未有安排`,
+        sub:todayHasBreakfast?"已偵測到早晨餐食，但中午時段暫無午餐方塊":"全日行程未見午餐餐廳安排，可隨時按「＋ 加一餐」補上"
+      });
+    }
+
+    const hasDinner=todayHasHalfBoard || dayItems.some(x=>{
+      const txt=`${x.title||""} ${x.note||""}`;
+      if(/晚餐|晚飯|dinner|一泊二食|居酒屋|燒肉|鐵板燒|涮涮鍋|鮨/i.test(txt))return true;
+      if(x.cat==="餐飲"){
+        const hr=parseInt(String(x.t||"19").split(":")[0],10);
+        return hr>=17 && hr<=22;
+      }
+      return false;
+    });
+    if(!isReturnDay && !hasDinner){
+      rawGaps.push({
+        id:`meal_dinner_${day}`,
+        kind:"meal",
+        day,
+        title:`🍲 ${day} 晚餐未有安排`,
+        sub:"傍晚時段未見晚餐餐廳或一泊二食住宿安排"
+      });
+    }
+  });
+
+  const allPrep=[...DEFAULT_PREP_TASKS,...(db.customPrepTasks||[])];
+  allPrep.forEach(pt=>{
+    rawGaps.push({
+      id:pt.id,
+      kind:"prep",
+      day:"出發前",
+      title:`🛂 ${pt.title}`,
+      sub:pt.sub||"",
+      isCustomPrep:Boolean(pt.isCustom)
+    });
+  });
+
+  const dismissedMap=db.dismissedGaps||{};
+  const activeGaps=rawGaps.filter(g=>!dismissedMap[g.id]);
+  const dismissedList=rawGaps.filter(g=>Boolean(dismissedMap[g.id])).map(g=>({...g,dismissedReason:dismissedMap[g.id]}));
+  return {activeGaps,dismissedList};
+}
+
+function updateGapBadge(){
+  const gb=document.getElementById("gapBtn");
+  if(!gb)return;
+  const {activeGaps}=computeSmartGaps();
+  if(activeGaps.length===0){
+    gb.innerText="✅ 準備齊全";
+    gb.classList.add("all-clear");
+  }else{
+    gb.innerText=`⚠️ 尚欠 ${activeGaps.length} 項`;
+    gb.classList.remove("all-clear");
+  }
+}
+
+function dismissGapItem(gapId, reason="已手動確認／現場處理"){
+  if(!db.dismissedGaps)db.dismissedGaps={};
+  db.dismissedGaps[gapId]=reason;
+  saveLocalCache();
+  openGapAssistantModal();
+  showToast("✅ 已標記完成（可隨時在底部還原）");
+}
+
+function restoreGapItem(gapId){
+  if(db.dismissedGaps && db.dismissedGaps[gapId]){
+    delete db.dismissedGaps[gapId];
+    saveLocalCache();
+    openGapAssistantModal();
+    showToast("↩️ 已還原至待辦提醒清單");
+  }
+}
+
+function quickAddMealFromGap(dayStr, mealLabel){
+  if(isZeldaReadOnlyItin())return showToast("🔒 Zelda 視角唯讀");
+  const defaultTime=mealLabel.includes("午餐")?"12:30":"19:00";
+  const name=prompt(`為 ${dayStr} 新增${mealLabel}餐廳／安排：`, `${dayStr.split(" ")[0]} ${mealLabel}`);
+  if(!name || !name.trim())return;
+  const newItem={idx:Date.now(),uid:makeClientUid("itin"),d:dayStr,t:defaultTime,title:name.trim(),cat:"餐飲",note:mealLabel,price:"",emoji:"",lockedTime:false,driveUrl:"",vouchers:[],_pendingSync:true};
+  db.itin.push(newItem);
+  saveLocalCache();
+  render();
+  openGapAssistantModal();
+  scheduleAutoPush();
+  showToast(`✅ 已加入「${newItem.title}」，背景自動同步中`);
+}
+
+function addCustomPrepTask(){
+  const title=prompt("輸入自訂出發前待辦事項（例如：列印酒店確認信 / 預約滑雪教練）：");
+  if(!title || !title.trim())return;
+  if(!Array.isArray(db.customPrepTasks))db.customPrepTasks=[];
+  db.customPrepTasks.push({id:`prep_cust_${Date.now()}`,title:title.trim(),sub:"自訂待辦事項",isCustom:true});
+  saveLocalCache();
+  openGapAssistantModal();
+  showToast("✅ 已加入自訂待辦");
+}
+
+function deleteCustomPrepTask(id){
+  db.customPrepTasks=(db.customPrepTasks||[]).filter(x=>x.id!==id);
+  if(db.dismissedGaps)delete db.dismissedGaps[id];
+  saveLocalCache();
+  openGapAssistantModal();
+}
+
+function openGapAssistantModal(){
+  const {activeGaps,dismissedList}=computeSmartGaps();
+  const tickets=activeGaps.filter(g=>g.kind==="ticket");
+  const meals=activeGaps.filter(g=>g.kind==="meal");
+  const preps=activeGaps.filter(g=>g.kind==="prep");
+
+  const renderGapCard=(g)=>{
+    let extraBtn="";
+    if(g.kind==="ticket" && g.itinIdx){
+      extraBtn=`<button class="send-btn" onclick="openEditItinModal(${g.itinIdx})">✏️ 入預約號／上載憑證</button>`;
+    }else if(g.kind==="meal"){
+      const mLabel=g.title.includes("午餐")?"午餐":"晚餐";
+      extraBtn=`<button class="send-btn" onclick="quickAddMealFromGap('${g.day}','${mLabel}')">＋ 即刻加一餐</button>`;
+    }
+    return `
+      <div class="gap-card ${g.kind}">
+        <div class="gap-card-top">
+          <div class="gap-card-title">${g.title}</div>
+        </div>
+        ${g.sub?`<div class="gap-card-sub">${g.sub}</div>`:""}
+        <div class="gap-card-acts">
+          ${extraBtn}
+          <button class="mini-btn" onclick="dismissGapItem('${g.id}','${g.kind==='ticket'?'已確認／現場買':'已處理'}')">✓ ${g.kind==='ticket'?'已搞掂 / 現場買':'✓ 已處理'}</button>
+          ${g.isCustomPrep?`<button class="del" onclick="deleteCustomPrepTask('${g.id}')">🗑️</button>`:""}
+        </div>
+      </div>`;
+  };
+
+  const dismissedHtml=dismissedList.length===0?"":`
+    <div style="margin-top:12px;border-top:1px dashed #cbd5e1;padding-top:8px">
+      <button class="mini-btn" style="width:100%;text-align:left;padding:7px 9px" onclick="gapDismissedExpanded=!gapDismissedExpanded;openGapAssistantModal()">
+        ${gapDismissedExpanded?"▾":"▸"} 📂 已完成／已略過項目（共 ${dismissedList.length} 項 · 撳開可一鍵還原）
+      </button>
+      ${gapDismissedExpanded?`<div style="margin-top:6px">${dismissedList.map(d=>`
+        <div style="display:flex;justify-content:space-between;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px 8px;margin-bottom:5px;font-size:11.5px;gap:6px">
+          <div style="opacity:.7;text-decoration:line-through;flex:1">${d.title}</div>
+          <button class="swap-btn" onclick="restoreGapItem('${d.id}')">↩️ 還原提醒</button>
+        </div>`).join("")}</div>`:""}
+    </div>`;
+
+  const m=document.getElementById("modal"), mc=document.getElementById("mContent");
+  mc.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h3 style="margin:0">🧠 智能旅行秘書 · 缺漏與待辦</h3>
+      <button class="mini-btn" onclick="addCustomPrepTask()">＋ 自訂待辦</button>
+    </div>
+    <div class="gap-hero ${activeGaps.length===0?'clean':''}">
+      <div style="font-size:11px;opacity:.9">自動掃描 11 日行程表（交通車票・三餐空檔・出發前必辦）</div>
+      <div style="font-size:21px;font-weight:900;margin:3px 0">${activeGaps.length===0?"🎉 全部車票、三餐與待辦已齊全！":`尚欠 ${activeGaps.length} 項需要留意`}</div>
+      <div style="font-size:11px;opacity:.9">喺行程卡補寫「已買／預約號」或上載憑證後，提醒會自動消失；誤剔亦可隨時還原。</div>
+    </div>
+
+    ${tickets.length?`<div class="gap-sec-title"><span>🎫 交通車票／門票／預約確認（${tickets.length}）</span></div>${tickets.map(renderGapCard).join("")}`:""}
+    ${meals.length?`<div class="gap-sec-title"><span>🍽️ 每日三餐空檔偵測（${meals.length}）</span></div>${meals.map(renderGapCard).join("")}`:""}
+    ${preps.length?`<div class="gap-sec-title"><span>🛂 出發前必辦清單（${preps.length}）</span></div>${preps.map(renderGapCard).join("")}`:""}
+
+    ${dismissedHtml}
+    <div class="m-btns"><button onclick="closeM()">關閉</button></div>`;
+  m.classList.add("open");
+}
+
+function getAllCurrencies(){
+  const list=[...CURRENCY_CATALOG];
+  (db.customCurrencies||[]).forEach(c=>{
+    if(!list.some(x=>x.code===c.code))list.push(c);
+  });
+  return list;
+}
+
+function ensureCurrencyEntry(code){
+  const upper=String(code||"JPY").toUpperCase().trim();
+  if(!upper)return null;
+  if(!db.fxRates[upper]){
+    const meta=getCurrencyMeta(upper);
+    db.fxRates[upper]={rate:meta.defaultRate||1,source:"本機匯率"};
+  }
+  return db.fxRates[upper];
+}
+
+function parseMoneyToHkd(rawStr){
+  const s=String(rawStr||"").trim();
+  if(!s)return null;
+  const numMatch=s.replace(/,/g,"").match(/-?\d+(\.\d+)?/);
+  if(!numMatch)return null;
+  const val=parseFloat(numMatch[0]);
+  if(isNaN(val) || val===0)return null;
+  const getR=(code,fallback)=>Number((db.fxRates && db.fxRates[code] && db.fxRates[code].rate) || fallback);
+
+  if(/HK\$|HKD|港幣|港元/i.test(s))return {hkd:val,origText:s,ccy:"HKD",origVal:val};
+  if(/₩|KRW|韓幣|韓圜/i.test(s))return {hkd:val*getR("KRW",0.0057),origText:s,ccy:"KRW",origVal:val};
+  if(/NT\$|TWD|台幣|臺幣/i.test(s))return {hkd:val*getR("TWD",0.242),origText:s,ccy:"TWD",origVal:val};
+  if(/CNY|RMB|人民幣/i.test(s))return {hkd:val*getR("CNY",1.080),origText:s,ccy:"CNY",origVal:val};
+  if(/THB|泰銖/i.test(s))return {hkd:val*getR("THB",0.225),origText:s,ccy:"THB",origVal:val};
+  if(/US\$|USD|美元/i.test(s))return {hkd:val*getR("USD",7.78),origText:s,ccy:"USD",origVal:val};
+  if(/EUR|歐元/i.test(s))return {hkd:val*getR("EUR",8.42),origText:s,ccy:"EUR",origVal:val};
+  return {hkd:val*getR("JPY",0.051),origText:/[¥￥]|JPY/i.test(s)?s:`¥${val.toLocaleString()}`,ccy:"JPY",origVal:val};
+}
+
+function computeBudgetSummary(){
+  const entries=[];
+  (db.itin||[]).forEach(x=>{
+    const parsed=parseMoneyToHkd(x.price);
+    if(parsed){
+      entries.push({source:"itin",idx:x.idx,cat:x.cat||"其他",title:x.title,sub:`${x.d} ${x.t}`.trim(),origText:parsed.origText,hkd:parsed.hkd});
+    }
+  });
+  (db.list||[]).forEach(x=>{
+    if(x.type==="行李")return;
+    if(!isItemVisibleToCurrentViewer(x))return;
+    const parsed=parseMoneyToHkd(x.price);
+    if(parsed){
+      entries.push({source:"list",idx:x.idx,cat:x.type==="手信"?"手信":"購物",title:x.item,sub:x.who?`對象：${x.who}`:"",origText:parsed.origText,hkd:parsed.hkd});
+    }
+  });
+
+  const catTotals={};
+  let totalHkd=0;
+  entries.forEach(e=>{
+    totalHkd+=e.hkd;
+    catTotals[e.cat]=(catTotals[e.cat]||0)+e.hkd;
+  });
+  const breakdown=Object.keys(catTotals)
+    .map(cat=>({cat,hkd:catTotals[cat],pct:totalHkd>0?(catTotals[cat]/totalHkd)*100:0}))
+    .sort((a,b)=>b.hkd-a.hkd);
+  return {totalHkd,entries,breakdown};
+}
+
+function updateFinanceBadge(){
+  const fb=document.getElementById("financeBtn");
+  if(!fb)return;
+  const {totalHkd}=computeBudgetSummary();
+  fb.innerText=totalHkd>0?`💰 HK$${Math.round(totalHkd).toLocaleString()}`:"💰 總支出";
+}
+
+function canDo(actionKey){
+  if(!db.settings || !db.settings.familyLockMode)return true;
+  if(isAdmin)return true;
+  return !db.settings[actionKey];
+}
+
+function normalizeVis(v){return VIS_OPTIONS.includes(v)?v:"ALL";}
+function visLabel(v){
+  const m={ALL:"全部可見",Raymond:"只限 Raymond",Jennifer:"只限 Jennifer",Zelda:"只限 Zelda",HIDDEN:"隱藏（驚喜）"};
+  return m[normalizeVis(v)]||"全部可見";
+}
+
+function getDefaultPhotographer(){
+  const role=(db.settings && db.settings.viewerRole)||"ALL";
+  if(role==="Jennifer")return "👩 Jennifer";
+  if(role==="Zelda")return "👧 Zelda";
+  return "👨 Raymond";
+}
+
+function getDefaultLuggagePersonForRole(){
+  const role=(db.settings && db.settings.viewerRole)||"ALL";
+  if(role==="Jennifer")return "Jennifer";
+  if(role==="Zelda")return "Zelda";
+  if(role==="Raymond")return "Raymond";
+  return "全部";
+}
+
+function getDefaultTripDay(){
+  if(selDate && selDate!=="全部" && TRIP_DAYS.includes(selDate))return selDate;
+  return TRIP_DAYS[0]||"12/23 (三)";
+}
+
+function isItemVisibleToCurrentViewer(item){
+  const s=db.settings||{};
+  if(item.type==="手信" && s.hideGiftsForNonAdmin && !isAdmin && s.viewerRole!=="Raymond")return false;
+  const v=normalizeVis(item.vis);
+  if(v==="ALL")return true;
+  if(s.viewerRole==="ALL")return true;
+  if(v==="HIDDEN")return isAdmin && s.viewerRole==="Raymond";
+  return v===s.viewerRole;
+}
+
+function normalizeLuggageOwner(val, who){
+  if(LUGGAGE_OWNERS.includes(val))return val;
+  if(LUGGAGE_OWNERS.includes(who))return who;
+  if(who==="外母"||who==="阿媽"||who==="外父")return "Jennifer";
+  if(who==="阿女")return "Zelda";
+  return "共用";
+}
+
+function ensureCoreLuggage(listArr, coreArr){
+  const activeCore=(Array.isArray(coreArr) && coreArr.length)?coreArr:CORE_LUGGAGE;
+  const nextList=[...listArr];
+  activeCore.forEach((c,i)=>{
+    const owner=normalizeLuggageOwner(c.who, c.who);
+    const exists=nextList.some(x=>x.type==="行李" && x.who===owner && x.item===c.item);
+    if(!exists){
+      nextList.unshift({idx:900000+i,uid:`core_item_${i}`,type:"行李",who:owner,item:c.item,note:c.note||"必帶基本行李",price:"",consumable:false,done:false,thumb:"",vis:"ALL",_pendingSync:false});
+    }
+  });
+  return nextList;
+}
+
+function registerRecipient(name){
+  const clean=(name||"").trim();
+  if(!clean)return;
+  if(!Array.isArray(db.recipients))db.recipients=[...DEFAULT_RECIPIENTS];
+  if(!db.recipients.includes(clean))db.recipients.push(clean);
+}
+
+function loadLocalCache(){
+  try{
+    const saved=localStorage.getItem(CACHE_KEY)
+      || localStorage.getItem("jp2026_cache_final_v17")
+      || localStorage.getItem("jp2026_cache_final_v16")
+      || localStorage.getItem("jp2026_cache_final_v15");
+    if(saved){
+      const p=JSON.parse(saved);
+      const loadedCore=((p.coreLuggage && p.coreLuggage.length)?p.coreLuggage:[...CORE_LUGGAGE]).map(c=>({...c,subs:Array.isArray(c.subs)?c.subs:[]}));
+      const baseList=((p.list && p.list.length)?p.list:[...DEF_LIST]).map((x,i)=>{
+        const base={...x,uid:x.uid||`list_${x.idx||i}`,thumb:x.thumb||"",vis:normalizeVis(x.vis),_pendingSync:Boolean(x._pendingSync),_dirty:false};
+        if(x.type==="行李")return {...base,who:normalizeLuggageOwner(x.who,x.who)};
+        return {...base,luggageOwner:normalizeLuggageOwner(x.luggageOwner,x.who)};
+      });
+      const rec=(p.recipients && p.recipients.length)?[...new Set([...DEFAULT_RECIPIENTS,...p.recipients])]:[...DEFAULT_RECIPIENTS];
+      const loadedPhotos=(p.photo && p.photo.length)?p.photo.map((ph,i)=>({...ph,uid:ph.uid||`ph_${ph.idx||i}`,vis:normalizeVis(ph.vis),_pendingSync:Boolean(ph._pendingSync),_dirty:false})):[...DEF_PHOTOS];
+      const savedCardEmojis=p.cardEmojisByKey && typeof p.cardEmojisByKey==="object"?p.cardEmojisByKey:{};
+      const savedLockedTimes=p.lockedTimesByKey && typeof p.lockedTimesByKey==="object"?p.lockedTimesByKey:{};
+      const savedDriveUrls=p.driveUrlsByKey && typeof p.driveUrlsByKey==="object"?p.driveUrlsByKey:{};
+      const mergedSettings={
+        ...DEFAULT_SETTINGS,
+        ...(p.settings||{}),
+        catEmojis:{...DEFAULT_CAT_EMOJIS,...((p.settings && p.settings.catEmojis)||{})}
+      };
+      db={
+        itin:(p.itin && p.itin.length)?p.itin.map((x,i)=>{
+          const k=getCardKey(x);
+          const isLocked=Boolean(x.lockedTime || savedLockedTimes[k]);
+          const fixedT=isLocked?(savedLockedTimes[k] || x.t):x.t;
+          const dUrl=normalizeExternalUrl(x.driveUrl || savedDriveUrls[k] || "");
+          return {...x,uid:x.uid||`itin_${x.idx||i}`,t:fixedT,lockedTime:isLocked,driveUrl:dUrl,price:x.price||"",emoji:x.emoji||savedCardEmojis[k]||"",vouchers:Array.isArray(x.vouchers)?x.vouchers:[],_pendingSync:Boolean(x._pendingSync),_dirty:false};
+        }):DEF.map((r,i)=>({idx:i+2,uid:`def_${i+2}`,d:r[0],t:r[1],title:r[2],cat:r[3],note:r[4],price:r[5]||"",emoji:r[6]||"",lockedTime:false,driveUrl:"",vouchers:[],_pendingSync:false})),
+        list:ensureCoreLuggage(baseList, loadedCore),
+        photo:loadedPhotos,
+        pool:(p.pool && p.pool.length)?p.pool:[...DEFAULT_POOL],
+        coreLuggage:loadedCore,
+        recipients:rec,
+        settings:mergedSettings,
+        cardEmojisByKey:savedCardEmojis,
+        lockedTimesByKey:savedLockedTimes,
+        driveUrlsByKey:savedDriveUrls,
+        fxRates:{JPY:{rate:0.051,source:"預設快取匯率"},KRW:{rate:0.0057,source:"預設快取匯率"},...(p.fxRates||{})},
+        customCurrencies:Array.isArray(p.customCurrencies)?p.customCurrencies:[],
+        dismissedGaps:p.dismissedGaps && typeof p.dismissedGaps==="object"?p.dismissedGaps:{},
+        customPrepTasks:Array.isArray(p.customPrepTasks)?p.customPrepTasks:[],
+        pendingDeletes:Array.isArray(p.pendingDeletes)?p.pendingDeletes:[]
+      };
+    }else{
+      db.itin=DEF.map((r,i)=>({idx:i+2,uid:`def_${i+2}`,d:r[0],t:r[1],title:r[2],cat:r[3],note:r[4],price:r[5]||"",emoji:r[6]||"",lockedTime:false,driveUrl:"",vouchers:[],_pendingSync:false}));
+      db.coreLuggage=CORE_LUGGAGE.map(c=>({...c,subs:[...(c.subs||[])]}));
+      db.recipients=[...DEFAULT_RECIPIENTS];
+      db.list=ensureCoreLuggage([...DEF_LIST], db.coreLuggage);
+    }
+  }catch(e){
+    db.itin=DEF.map((r,i)=>({idx:i+2,uid:`def_${i+2}`,d:r[0],t:r[1],title:r[2],cat:r[3],note:r[4],price:r[5]||"",emoji:r[6]||"",lockedTime:false,driveUrl:"",vouchers:[],_pendingSync:false}));
+    db.list=ensureCoreLuggage([...DEF_LIST], db.coreLuggage);
+  }
+  isAdmin=!db.settings.familyLockMode;
+  luggagePerson=getDefaultLuggagePersonForRole();
+  db.list.forEach(x=>{if(x.type!=="行李" && x.who)registerRecipient(x.who);});
+}
+
+function saveLocalCache(){
+  try{localStorage.setItem(CACHE_KEY,JSON.stringify(db));}catch(e){
+    showToast("⚠️ 瀏覽器儲存空間接近上限，建議先匯出備份檔");
+  }
+  updateFinanceBadge();
+  updateGapBadge();
+}
+
+function forceUnlockAndPullCloud(){
+  if(!confirm("確定清除所有「待上傳標記」並直接以 Google Sheet 最新內容覆蓋本機快取？"))return;
+  db.itin.forEach(x=>{x._pendingSync=false;delete x._baseSnapshot;});
+  db.list.forEach(x=>{x._pendingSync=false;delete x._baseSnapshot;});
+  db.photo.forEach(x=>{x._pendingSync=false;});
+  db.pendingDeletes=[];
+  saveLocalCache();
+  closeM();
+  syncNow(false);
+}
+
+function exportFullBackup(){
+  try{
+    const payload={version:"jp2026_v18_4",exportedAt:new Date().toISOString(),data:db};
+    const blob=new Blob([JSON.stringify(payload)],{type:"application/json"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    const dStr=new Date().toISOString().slice(0,10);
+    a.href=url;
+    a.download=`2026日本之旅完整備份_${dStr}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast("📦 已匯出完整備份檔（含高清憑證相片）");
+  }catch(e){
+    alert("匯出備份失敗："+e.message);
+  }
+}
+
+function importFullBackup(file){
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const parsed=JSON.parse(e.target.result);
+      const nextDb=parsed && parsed.data ? parsed.data : parsed;
+      if(!nextDb || !Array.isArray(nextDb.itin))return alert("備份檔案格式不正確");
+      if(!confirm("確定還原此備份檔？現有手機資料將會替換為備份內容。"))return;
+      db={...db,...nextDb};
+      saveLocalCache();
+      closeM();
+      render();
+      showToast("✅ 已成功還原完整備份");
+    }catch(err){
+      alert("讀取備份檔失敗："+err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+function compressImageFile(file, maxDim=820, quality=0.62){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=e=>{
+      const img=new Image();
+      img.onload=()=>{
+        const cv=document.createElement("canvas");
+        const scale=Math.min(1, maxDim/Math.max(img.width, img.height));
+        cv.width=Math.max(1, Math.round(img.width*scale));
+        cv.height=Math.max(1, Math.round(img.height*scale));
+        cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+        resolve(cv.toDataURL("image/jpeg",quality));
+      };
+      img.onerror=reject;
+      img.src=e.target.result;
+    };
+    reader.onerror=reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function openImageViewer(dataUrl, caption, driveUrl=""){
+  const cleanDrive=normalizeExternalUrl(driveUrl);
+  const m=document.getElementById("modal"), mc=document.getElementById("mContent");
+  mc.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap">
+      <b style="font-size:13px;flex:1;min-width:140px">${caption||"高清憑證／相片放大檢視"}</b>
+      <div style="display:flex;gap:6px;align-items:center">
+        ${cleanDrive?`<a class="send-btn" style="background:#059669;color:#fff;border-color:#047857;padding:6px 10px;font-size:12px" href="${cleanDrive}" target="_blank" rel="noopener">🔍 開啟 Drive 原圖／下載</a>`:""}
+        <button class="mini-btn" onclick="closeM()">✕ 關閉</button>
+      </div>
+    </div>
+    ${cleanDrive?`<div style="font-size:11px;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:7px;padding:5px 8px;margin-bottom:8px">💡 已連結 Google Drive Full Size 原圖，如需極致放大或下載原檔可按上方綠色按鈕。</div>`:""}
+    <img src="${dataUrl}" style="width:100%;border-radius:10px;border:1px solid #cbd5e1;display:block">
+  `;
+  m.classList.add("open");
+}
+
+function renderItemIcon(item){
+  if(!item || !item.thumb)return "";
+  return `<img class="item-icon" src="${item.thumb}" alt="${(item.item||'').replace(/"/g,'&quot;')}" onclick="event.stopPropagation();openImageViewer('${item.thumb}','${(item.item||'').replace(/'/g,"'")}')">`;
+}
+
+async function handleDraftIconFile(file){
+  if(!file)return;
+  draftThumbData=await compressImageFile(file, 360, 0.6);
+  const prev=document.getElementById("gsThumbPreview");
+  if(prev){prev.src=draftThumbData;prev.style.display="block";}
+}
+
+function clearDraftIcon(){
+  draftThumbData="";
+  const inp=document.getElementById("gsCamInput");
+  if(inp)inp.value="";
+  const prev=document.getElementById("gsThumbPreview");
+  if(prev){prev.src="";prev.style.display="none";}
+}
+
+/* v18.4 升級：憑證大圖調高至 1400px 闊、0.82 畫質，確保 Booking Number / QR Code 清晰 */
+async function handleItinVoucherFiles(fileList){
+  if(!fileList || !fileList.length)return;
+  showToast("⏳ 正在處理高清憑證圖片...");
+  for(const f of Array.from(fileList)){
+    if(draftItinVouchers.length>=4){showToast("每張行程最多附加 4 張憑證圖");break;}
+    const b64=await compressImageFile(f, 1400, 0.82);
+    draftItinVouchers.push(b64);
+  }
+  renderItinVoucherEditPreview();
+  showToast("✅ 高清憑證已就緒");
+}
+
+function removeDraftItinVoucher(idx){
+  draftItinVouchers.splice(idx,1);
+  renderItinVoucherEditPreview();
+}
+
+function renderItinVoucherEditPreview(){
+  const wrap=document.getElementById("itinVoucherPreviewWrap");
+  if(!wrap)return;
+  const curDrive=normalizeExternalUrl(document.getElementById("eiDriveUrl")?.value || document.getElementById("fDriveUrl")?.value || "");
+  if(!draftItinVouchers.length){
+    wrap.innerHTML=`<div style="font-size:11px;color:#64748b;margin-top:4px">未附加憑證截圖（支援 1400px 高清壓縮，可清晰睇到 Booking Number）</div>`;
+    return;
+  }
+  wrap.innerHTML=`<div class="voucher-edit-grid">${draftItinVouchers.map((v,i)=>`
+    <div class="voucher-edit-item">
+      <img src="${v}" onclick="openImageViewer('${v}','高清憑證預覽 #${i+1}','${curDrive.replace(/'/g,"'")}')">
+      <button type="button" class="voucher-del-x" onclick="removeDraftItinVoucher(${i})">✕</button>
+    </div>`).join("")}</div>`;
+}
+
+function syncPoolBtn(){
+  const pb=document.getElementById("poolBtn");
+  if(!pb)return;
+  const lockedForZelda=isZeldaReadOnlyItin();
+  if(lockedForZelda){poolOpen=false;pb.innerText="🔒 唯讀";pb.disabled=true;return;}
+  pb.disabled=false;
+  pb.classList.toggle("active-pill",poolOpen);
+  pb.innerText=poolOpen?"✕ 收起後備詞":`🗂️ 後備詞 (${db.pool.length})`;
+}
+
+function togglePool(){
+  if(isZeldaReadOnlyItin())return showToast("🔒 Zelda 視角為唯讀，不可編輯或攝入行程");
+  if(sec!=="itin"){sec="itin";syncNavActive();applyPageTheme();}
+  poolOpen=!poolOpen;
+  if(poolOpen && selDate==="全部")selDate=TRIP_DAYS[0]||"12/23 (三)";
+  syncPoolBtn();
+  updateAuthUI();
+  render();
+}
+
+function fmtTime(v){
+  let s=String(v||"");
+  if(s.includes("1899-12-30T")){let d=new Date(s);return d.getHours().toString().padStart(2,'0')+":"+d.getMinutes().toString().padStart(2,'0');}
+  return s;
+}
+
+function toggleCompact(){
+  compactMode=!compactMode;
+  const b=document.getElementById("compactBtn");
+  b.classList.toggle("active-pill",compactMode);
+  b.innerText=compactMode?"📄 詳細卡":"🗂️ 精簡卡";
+  render();
+}
+
+function resetCatEmojisInModal(){
+  Object.keys(DEFAULT_CAT_EMOJIS).forEach(cat=>{
+    const inp=document.getElementById("catEmoji_"+cat);
+    if(inp)inp.value=DEFAULT_CAT_EMOJIS[cat];
+  });
+  showToast("已重設為預設分類圖案（記得按儲存設定）");
+}
+
+function openSettingsModal(){
+  const s=db.settings;
+  const catMap={...DEFAULT_CAT_EMOJIS,...(s.catEmojis||{})};
+  const pendingCount=(db.itin.filter(x=>x._pendingSync).length)+(db.list.filter(x=>x._pendingSync).length)+(db.pendingDeletes||[]).length;
+  const m=document.getElementById("modal"), mc=document.getElementById("mContent");
+  mc.innerHTML=`
+    <h3>⚙️ 設定、卡片圖案與雲端同步</h3>
+    <div class="fld">
+      <label>👁️ 目前檢視身分（借機／畀家人睇時快速切換）</label>
+      <select id="setViewerRole">
+        <option value="ALL" ${s.viewerRole==="ALL"?"selected":""}>全部項目（管理檢視）</option>
+        <option value="Raymond" ${s.viewerRole==="Raymond"?"selected":""}>Raymond 視角</option>
+        <option value="Jennifer" ${s.viewerRole==="Jennifer"?"selected":""}>Jennifer 視角</option>
+        <option value="Zelda" ${s.viewerRole==="Zelda"?"selected":""}>Zelda（阿女）視角 · 行程唯讀</option>
+      </select>
+    </div>
+
+    <div style="margin:10px 0;padding:10px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span style="font-size:12.5px;font-weight:800;color:#0369a1">🎨 行程卡片右側 Emoji 圖案庫</span>
+        <button type="button" class="mini-btn" onclick="resetCatEmojisInModal()">重設預設</button>
+      </div>
+      <div class="perm-row" style="margin-bottom:6px">
+        <span>顯示卡片右側大圖案（🚗 🏡 🏯 ♨️）</span>
+        <input type="checkbox" id="setShowCardEmoji" ${s.showCardEmoji!==false?"checked":""}>
+      </div>
+      <div class="perm-row" style="margin-bottom:6px">
+        <span>智能關鍵字自動配圖（如「溫泉」→ ♨️）</span>
+        <input type="checkbox" id="setSmartKeywordEmoji" ${s.smartKeywordEmoji!==false?"checked":""}>
+      </div>
+      <div style="font-size:11px;color:#475569;margin-bottom:4px">各分類預設圖案（可直接用手機 Keyboard 改任何 Emoji）：</div>
+      <div class="emoji-cat-grid">
+        ${Object.keys(DEFAULT_CAT_EMOJIS).map(cat=>`
+          <div class="emoji-cat-item">
+            <span>${cat}</span>
+            <input class="emoji-cat-inp" id="catEmoji_${cat}" value="${(catMap[cat]||"").replace(/"/g,"&quot;")}" maxlength="4">
+          </div>`).join("")}
+      </div>
+    </div>
+
+    <div class="perm-row">
+      <span>🎁 非管理員／非 Raymond 視角隱藏「手信」</span>
+      <input type="checkbox" id="setHideGifts" ${s.hideGiftsForNonAdmin?"checked":""}>
+    </div>
+    <div class="perm-row" style="background:#eff6ff;border-color:#93c5fd">
+      <div>
+        <b>👨‍👩‍👧 啟用家庭保護鎖（密碼 ${PASS}）</b><br>
+        <span style="font-size:11px;color:#475569">${s.familyLockMode?"目前：已開啟保護（下列勾選項目需密碼）":"目前：籌備全開模式（免密碼直接改）"}</span>
+      </div>
+      <input type="checkbox" id="setFamilyLock" ${s.familyLockMode?"checked":""} style="width:20px;height:20px">
+    </div>
+    <div style="font-size:12px;font-weight:700;margin:8px 0 4px;color:#1e3a8a">開啟「家庭保護鎖」時，以下操作需要密碼：</div>
+    <div class="perm-row"><span>🗑️ 刪除行程卡片</span><input type="checkbox" id="setLockItin" ${s.lockDelItin?"checked":""}></div>
+    <div class="perm-row"><span>🧳 刪除行李項目</span><input type="checkbox" id="setLockLug" ${s.lockDelLuggage?"checked":""}></div>
+    <div class="perm-row"><span>🛡️ 修改必帶底線 / Hard Reset</span><input type="checkbox" id="setLockCore" ${s.lockEditCore?"checked":""}></div>
+    <div class="perm-row"><span>📸 刪除 Raymond / Jennifer 相片</span><input type="checkbox" id="setLockPhoto" ${s.lockDelOtherPhotos?"checked":""}></div>
+
+    <div style="margin-top:10px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px">
+      <div style="font-size:12px;font-weight:800;color:#0f172a;margin-bottom:4px">☁️ Google Sheet 雙向同步狀態 & 完整備份</div>
+      <div style="font-size:11px;color:#475569;margin-bottom:7px">以 Google Sheet 為唯一真確版本。目前待上傳項目：<b>${pendingCount}</b> 項（上傳成功後會自動解鎖）。</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="swap-btn" onclick="forceUnlockAndPullCloud()">🔓 強制以雲端覆蓋本機</button>
+        <button type="button" class="send-btn" onclick="exportFullBackup()">📦 匯出備份 (.json)</button>
+        <button type="button" class="mini-btn" onclick="document.getElementById('backupFileInp').click()">📂 匯入還原</button>
+        <input type="file" id="backupFileInp" accept=".json,application/json" style="display:none" onchange="importFullBackup(this.files[0])">
+      </div>
+    </div>
+
+    <div style="margin-top:8px">
+      <button class="mini-btn" onclick="closeM();initData()">📥 匯入預設行程至雲端試算表</button>
+    </div>
+    <div style="margin-top:10px;padding-top:8px;border-top:1px dashed #cbd5e1;font-size:11px;color:#64748b;text-align:center">
+      2026 日本滑雪溫泉之旅 · <b>v18.4</b>（1400px 高清憑證＋Google Drive 原圖連結＋時間鎖定）
+    </div>
+    <div class="m-btns">
+      <button onclick="closeM()">取消</button>
+      <button class="btn" style="background:var(--p)" onclick="saveSettingsModal()">儲存設定</button>
+    </div>`;
+  m.classList.add("open");
+}
+
+function saveSettingsModal(){
+  const nextLock=document.getElementById("setFamilyLock").checked;
+  if(db.settings.familyLockMode && !nextLock && !isAdmin){
+    const p=prompt("解除家庭保護鎖需輸入家長密碼：");
+    if(p!==PASS)return alert("密碼錯誤");
+  }
+  const nextCatEmojis={};
+  Object.keys(DEFAULT_CAT_EMOJIS).forEach(cat=>{
+    const val=(document.getElementById("catEmoji_"+cat)?.value||"").trim();
+    nextCatEmojis[cat]=val||DEFAULT_CAT_EMOJIS[cat];
+  });
+  db.settings={
+    familyLockMode:nextLock,
+    viewerRole:document.getElementById("setViewerRole").value,
+    hideGiftsForNonAdmin:document.getElementById("setHideGifts").checked,
+    lockDelItin:document.getElementById("setLockItin").checked,
+    lockDelLuggage:document.getElementById("setLockLug").checked,
+    lockEditCore:document.getElementById("setLockCore").checked,
+    lockDelOtherPhotos:document.getElementById("setLockPhoto").checked,
+    showCardEmoji:document.getElementById("setShowCardEmoji").checked,
+    smartKeywordEmoji:document.getElementById("setSmartKeywordEmoji").checked,
+    catEmojis:nextCatEmojis
+  };
+  isAdmin=!nextLock;
+  if(isZeldaReadOnlyItin())poolOpen=false;
+  luggagePerson=getDefaultLuggagePersonForRole();
+  if(sec==="photo" && photoViewMode==="byPerson"){
+    const fWho=document.getElementById("fWho");
+    if(fWho)fWho.value=getDefaultPhotographer();
+  }
+  saveLocalCache();
+  closeM();
+  syncPoolBtn();
+  updateAuthUI();
+  render();
+  showToast(`已套用設定（視角：${db.settings.viewerRole}）`);
+}
+
+function updateAuthUI(){
+  const lb=document.getElementById("lockBtn");
+  const roleTag=(db.settings.viewerRole && db.settings.viewerRole!=="ALL")?`·${db.settings.viewerRole}`:"";
+  if(!db.settings.familyLockMode){
+    lb.innerText=`⚙️ 設定${roleTag}`;lb.classList.remove("locked");
+  }else{
+    lb.innerText=`🔒 保護${roleTag}`;lb.classList.add("locked");
+  }
+  const fab=document.getElementById("floatFab");
+  if(fab){
+    fab.classList.toggle("hidden", sec==="itin" && isZeldaReadOnlyItin());
+  }
+  updateFinanceBadge();
+  updateGapBadge();
+}
+
+function syncNavActive(){
+  const order=["itin","行李","gift_shop","photo","tools"];
+  const idx=order.indexOf(sec);
+  document.querySelectorAll(".bottom-dock .nav-item").forEach((n,i)=>n.classList.toggle("active",i===idx));
+}
+
+function applyPageTheme(){
+  const map={
+    "itin":"theme-itin",
+    "行李":"theme-lug",
+    "gift_shop":"theme-gift",
+    "photo":"theme-photo",
+    "tools":"theme-tools"
+  };
+  document.body.className=map[sec]||"theme-itin";
+}
+
+function startHotSync(){
+  if(autoSyncTimer)clearInterval(autoSyncTimer);
+  autoSyncTimer=setInterval(()=>{
+    if(!document.hidden && navigator.onLine)syncNow(true);
+  }, 45000);
+  document.addEventListener("visibilitychange", ()=>{
+    if(!document.hidden && navigator.onLine)syncNow(true);
+  });
+}
+
+async function refreshLiveFxRates(silent=false){
+  if(!navigator.onLine){
+    if(!silent)showToast("離線中，繼續用上次載入匯率");
+    return;
+  }
+  try{
+    const ctrl=new AbortController();
+    const tid=setTimeout(()=>ctrl.abort(),5000);
+    const res=await fetch("https://open.er-api.com/v6/latest/HKD",{signal:ctrl.signal});
+    clearTimeout(tid);
+    if(!res.ok)throw new Error("FX HTTP");
+    const data=await res.json();
+    const rates=data && data.rates;
+    if(!rates)throw new Error("No rates");
+    const nowStr=`${String(new Date().getHours()).padStart(2,"0")}:${String(new Date().getMinutes()).padStart(2,"0")}`;
+
+    const codesToUpdate=new Set([
+      ...CURRENCY_CATALOG.map(c=>c.code),
+      ...(db.customCurrencies||[]).map(c=>c.code),
+      fxCcy
+    ]);
+    codesToUpdate.forEach(code=>{
+      if(rates[code] && Number(rates[code])>0){
+        db.fxRates[code]={rate:Number((1/Number(rates[code])).toFixed(5)),source:`即時匯率 (${nowStr})`};
+      }
+    });
+    saveLocalCache();
+    if(activeToolModal==="calc")openCalcModal();
+    else if(sec==="tools")render();
+    if(!silent)showToast(`💱 已更新即時匯率 (${nowStr})`);
+  }catch(e){
+    if(!silent)showToast("未能連線上網拉匯率，已保留上次匯率");
+  }
+}
+
+async function searchAndAddOnlineCurrency(rawCode){
+  const code=String(rawCode||"").toUpperCase().replace(/[^A-Z]/g,"").slice(0,3);
+  if(code.length!==3)return alert("請輸入 3 個英文字母貨幣代碼，例如：KRW / MYR / VND");
+  if(!navigator.onLine)return alert("需要連線先可以搜尋及抓取即時匯率");
+  try{
+    const res=await fetch("https://open.er-api.com/v6/latest/HKD");
+    const data=await res.json();
+    const rates=data && data.rates;
+    if(!rates || !rates[code])return alert(`搵唔到「${code}」貨幣代碼，請檢查 ISO 代碼`);
+    const hkdPerUnit=Number((1/Number(rates[code])).toFixed(5));
+    if(!CURRENCY_CATALOG.some(c=>c.code===code) && !(db.customCurrencies||[]).some(c=>c.code===code)){
+      db.customCurrencies.push({code,name:`自訂貨幣 (${code})`,flag:"🌐",defaultRate:hkdPerUnit});
+    }
+    const nowStr=`${String(new Date().getHours()).padStart(2,"0")}:${String(new Date().getMinutes()).padStart(2,"0")}`;
+    db.fxRates[code]={rate:hkdPerUnit,source:`即時搜尋 (${nowStr})`};
+    fxCcy=code;
+    fxPickerOpen=false;
+    fxSearchQuery="";
+    saveLocalCache();
+    openCalcModal();
+    showToast(`✅ 已加入 ${code}（1 ${code} ≈ HK$${hkdPerUnit}）`);
+  }catch(e){
+    alert("查詢匯率失敗，請稍後再試");
+  }
+}
+
+async function postAPI(payload){
+  const res=await fetch(API,{method:"POST",body:JSON.stringify(payload)});
+  if(!res.ok)throw new Error("POST HTTP "+res.status);
+  return res.text();
+}
+
+async function syncNow(silent=false){
+  if(isSyncing)return;
+  if(!navigator.onLine){
+    if(!silent)setSyncStatus("📴 離線中（改動已暫存，連線後自動同步）");
+    return;
+  }
+  isSyncing=true;
+  if(!silent)setSyncStatus("🔄 正在與 Google Sheet 雙向同步...");
+  refreshLiveFxRates(true);
+
+  try{
+    const delQueue=[...(db.pendingDeletes||[])];
+    const remainingDeletes=[];
+    for(const delOp of delQueue){
+      try{
+        if(delOp.rowIdx && delOp.rowIdx<100000){
+          await postAPI({act:delOp.act,rowIdx:delOp.rowIdx});
+        }
+      }catch(e){
+        remainingDeletes.push(delOp);
+      }
+    }
+    db.pendingDeletes=remainingDeletes;
+
+    const ctrl=new AbortController();
+    const tid=setTimeout(()=>ctrl.abort(),8000);
+    const r=await fetch(API+"?t="+Date.now(),{signal:ctrl.signal});
+    clearTimeout(tid);
+    if(!r.ok)throw new Error("GET HTTP "+r.status);
+    const d=await r.json();
+
+    const remoteItin=(d.itin||[]).slice(1).filter(row=>row[0]||row[2]).map((row,i)=>{
+      const rawVouchers=row[6]?String(row[6]).split("|").filter(Boolean):[];
+      const key=`${row[0]}|${row[2]}`;
+      const lockedT=(db.lockedTimesByKey && db.lockedTimesByKey[key]) || "";
+      const savedDrive=normalizeExternalUrl(row[7] || (db.driveUrlsByKey && db.driveUrlsByKey[key]) || "");
+      return {idx:i+2,uid:`remote_itin_${i+2}`,d:row[0],t:lockedT || fmtTime(row[1]),lockedTime:Boolean(lockedT),title:row[2],cat:row[3]||"景點",note:row[4]||"",price:row[5]||"",driveUrl:savedDrive,emoji:(db.cardEmojisByKey && db.cardEmojisByKey[key])||"",vouchers:rawVouchers,_pendingSync:false};
+    });
+
+    const detectedConflicts=[];
+
+    if(remoteItin.length){
+      const localByIdx=new Map();
+      const localByKey=new Map();
+      db.itin.forEach(x=>{
+        if(x.idx && x.idx<100000)localByIdx.set(x.idx,x);
+        localByKey.set(`${x.d}|${x.title}`,x);
+      });
+
+      const mergedItin=[];
+      const matchedLocalUids=new Set();
+
+      for(const rem of remoteItin){
+        const loc=localByIdx.get(rem.idx) || localByKey.get(`${rem.d}|${rem.title}`);
+        if(!loc){
+          mergedItin.push(rem);
+          continue;
+        }
+        matchedLocalUids.add(loc.uid);
+        const mergedVouchers=(Array.isArray(loc.vouchers) && loc.vouchers.length)?loc.vouchers:rem.vouchers;
+        const keptEmoji=loc.emoji || rem.emoji || "";
+        const keptDrive=normalizeExternalUrl(loc.driveUrl || rem.driveUrl || (db.driveUrlsByKey && db.driveUrlsByKey[getCardKey(rem)]) || "");
+        const isLocked=Boolean(loc.lockedTime || rem.lockedTime || (db.lockedTimesByKey && db.lockedTimesByKey[getCardKey(rem)]));
+        const finalT=isLocked?(loc.t || rem.t):rem.t;
+
+        if(loc._pendingSync){
+          const remoteFp=makeItinFingerprint(rem);
+          const localFp=makeItinFingerprint({...loc,t:finalT,driveUrl:keptDrive});
+          const baseFp=loc._baseSnapshot||"";
+
+          if(remoteFp===localFp){
+            mergedItin.push({...rem,t:finalT,lockedTime:isLocked,driveUrl:keptDrive,uid:loc.uid,emoji:keptEmoji,vouchers:mergedVouchers,_pendingSync:false});
+          }else if(baseFp && remoteFp!==baseFp){
+            detectedConflicts.push({
+              kind:"itin",
+              rowIdx:rem.idx,
+              uid:loc.uid,
+              localItem:{...loc,t:finalT,lockedTime:isLocked,driveUrl:keptDrive,idx:rem.idx,emoji:keptEmoji,vouchers:mergedVouchers},
+              remoteItem:{...rem,t:finalT,lockedTime:isLocked,driveUrl:keptDrive,uid:loc.uid,emoji:keptEmoji,vouchers:mergedVouchers}
+            });
+            mergedItin.push({...loc,t:finalT,lockedTime:isLocked,driveUrl:keptDrive,idx:rem.idx,emoji:keptEmoji,vouchers:mergedVouchers});
+          }else{
+            try{
+              await postAPI({act:"editItin",rowIdx:rem.idx,row:[loc.d,finalT,loc.title,loc.cat,loc.note,loc.price],vouchers:mergedVouchers,driveUrl:keptDrive});
+              mergedItin.push({...loc,t:finalT,lockedTime:isLocked,driveUrl:keptDrive,idx:rem.idx,emoji:keptEmoji,vouchers:mergedVouchers,_pendingSync:false,_baseSnapshot:undefined});
+            }catch(e){
+              mergedItin.push({...loc,t:finalT,lockedTime:isLocked,driveUrl:keptDrive,idx:rem.idx,emoji:keptEmoji,vouchers:mergedVouchers});
+            }
+          }
+        }else{
+          mergedItin.push({...rem,t:finalT,lockedTime:isLocked,driveUrl:keptDrive,uid:loc.uid,emoji:keptEmoji,vouchers:mergedVouchers,_pendingSync:false});
+        }
+      }
+
+      for(const loc of db.itin){
+        if(matchedLocalUids.has(loc.uid))continue;
+        if(loc._pendingSync){
+          try{
+            await postAPI({act:"addItin",row:[loc.d,loc.t,loc.title,loc.cat,loc.note,loc.price],vouchers:loc.vouchers||[],driveUrl:loc.driveUrl||""});
+            mergedItin.push({...loc,_pendingSync:false,_baseSnapshot:undefined});
+          }catch(e){
+            mergedItin.push(loc);
+          }
+        }
+      }
+
+      db.itin=mergedItin;
+    }
+
+    const remoteList=(d.list||[]).slice(1).filter(row=>row[1]).map((row,i)=>{
+      const rawType=row[0]||"行李";
+      const rawWho=row[4]||"共用";
+      return {idx:i+2,uid:`remote_list_${i+2}`,type:rawType,item:row[1],note:row[2]||"",done:row[3]===true||row[3]==="TRUE",who:rawType==="行李"?normalizeLuggageOwner(rawWho,rawWho):rawWho,luggageOwner:normalizeLuggageOwner(rawWho,rawWho),price:row[5]||"",consumable:row[6]===true||row[6]==="TRUE",thumb:row[7]||"",vis:"ALL",_pendingSync:false};
+    });
+
+    if(remoteList.length){
+      const localListByIdx=new Map();
+      const localListByKey=new Map();
+      db.list.forEach(x=>{
+        if(x.idx && x.idx<100000)localListByIdx.set(x.idx,x);
+        localListByKey.set(`${x.type}|${x.item}`,x);
+      });
+
+      const mergedList=[];
+      const matchedListUids=new Set();
+
+      for(const rem of remoteList){
+        const loc=localListByIdx.get(rem.idx) || localListByKey.get(`${rem.type}|${rem.item}`);
+        if(!loc){
+          mergedList.push(rem);
+          continue;
+        }
+        matchedListUids.add(loc.uid);
+        if(loc._pendingSync){
+          const remoteFp=makeListFingerprint(rem);
+          const localFp=makeListFingerprint(loc);
+          const baseFp=loc._baseSnapshot||"";
+          if(remoteFp===localFp){
+            mergedList.push({...rem,uid:loc.uid,thumb:loc.thumb||rem.thumb||"",vis:normalizeVis(loc.vis),_pendingSync:false});
+          }else if(baseFp && remoteFp!==baseFp){
+            detectedConflicts.push({
+              kind:"list",
+              rowIdx:rem.idx,
+              uid:loc.uid,
+              localItem:{...loc,idx:rem.idx},
+              remoteItem:{...rem,uid:loc.uid,thumb:loc.thumb||rem.thumb||"",vis:normalizeVis(loc.vis)}
+            });
+            mergedList.push({...loc,idx:rem.idx});
+          }else{
+            try{
+              await postAPI({act:"editList",rowIdx:rem.idx,item:loc.item,note:loc.note,who:loc.who,thumb:loc.thumb||""});
+              await postAPI({act:"togList",rowIdx:rem.idx,done:Boolean(loc.done)});
+              mergedList.push({...loc,idx:rem.idx,_pendingSync:false,_baseSnapshot:undefined});
+            }catch(e){
+              mergedList.push({...loc,idx:rem.idx});
+            }
+          }
+        }else{
+          mergedList.push({...rem,uid:loc.uid,thumb:loc.thumb||rem.thumb||"",vis:normalizeVis(loc.vis),_pendingSync:false});
+        }
+      }
+
+      for(const loc of db.list){
+        if(matchedListUids.has(loc.uid))continue;
+        if(loc.idx>=900000){
+          mergedList.push(loc);
+        }else if(loc._pendingSync){
+          try{
+            await postAPI({act:"addList",type:loc.type,item:loc.item,note:loc.note||""});
+            mergedList.push({...loc,_pendingSync:false,_baseSnapshot:undefined});
+          }catch(e){
+            mergedList.push(loc);
+          }
+        }
+      }
+
+      db.list=ensureCoreLuggage(mergedList, db.coreLuggage);
+      db.list.forEach(x=>{if(x.type!=="行李" && x.who)registerRecipient(x.who);});
+    }
+
+    if((d.photo||[]).length>1){
+      const remotePhotos=(d.photo||[]).slice(1).filter(row=>row[3]||row[4]).map((row,i)=>({idx:i+2,uid:`remote_ph_${i+2}`,d:row[0],who:row[1],loc:row[2],fname:row[3],img:row[4],vis:"ALL",_pendingSync:false}));
+      if(remotePhotos.length){
+        const pendingPhotos=[];
+        for(const p of db.photo){
+          if(p._pendingSync){
+            try{
+              await postAPI({act:"addPhoto",row:[p.d,p.who,p.loc,p.fname,p.img]});
+            }catch(e){
+              pendingPhotos.push(p);
+            }
+          }
+        }
+        db.photo=[...pendingPhotos,...remotePhotos];
+      }
+    }
+
+    saveLocalCache();
+    render();
+
+    const n=new Date();
+    const timeStr=`${n.getHours().toString().padStart(2,'0')}:${n.getMinutes().toString().padStart(2,'0')}:${n.getSeconds().toString().padStart(2,'0')}`;
+
+    if(detectedConflicts.length>0){
+      pendingConflicts=detectedConflicts;
+      setSyncStatus(`⚠️ 發現 ${detectedConflicts.length} 項雙向衝突待確認`);
+      openConflictModal();
+    }else{
+      setSyncStatus(`✅ 已與 Google Sheet 同步 (${timeStr})`);
+      if(!silent)showToast("✅ 已同步 Google Sheet 最新資料");
+    }
+  }catch(e){
+    setSyncStatus("⚠️ 雲端暫時無法連線（已暫存本機）");
+    if(!silent)showToast("⚠️ 連線逾時，改動已暫存本機");
+  }finally{
+    isSyncing=false;
+  }
+}
+
+function openConflictModal(){
+  if(!pendingConflicts.length){closeM();return;}
+  const c=pendingConflicts[0];
+  const m=document.getElementById("modal"), mc=document.getElementById("mContent");
+  const isItin=(c.kind==="itin");
+  const localDesc=isItin
+    ?`<b>${c.localItem.d} ${c.localItem.t}</b><br>${c.localItem.title}<br><span style="color:#475569">${c.localItem.note||"（無備註）"}</span><br><span style="color:#047857">${c.localItem.price||""}</span>`
+    :`<b>${c.localItem.item}</b><br>狀態：${c.localItem.done?"✅ 已完成":"⬜ 未完成"}<br><span style="color:#475569">${c.localItem.note||""}</span>`;
+  const remoteDesc=isItin
+    ?`<b>${c.remoteItem.d} ${c.remoteItem.t}</b><br>${c.remoteItem.title}<br><span style="color:#475569">${c.remoteItem.note||"（無備註）"}</span><br><span style="color:#047857">${c.remoteItem.price||""}</span>`
+    :`<b>${c.remoteItem.item}</b><br>狀態：${c.remoteItem.done?"✅ 已完成":"⬜ 未完成"}<br><span style="color:#475569">${c.remoteItem.note||""}</span>`;
+
+  mc.innerHTML=`
+    <h3>⚠️ 發現雙向修改衝突（剩餘 ${pendingConflicts.length} 項）</h3>
+    <div style="font-size:12px;color:#475569;margin-bottom:8px">同一張卡片喺手機本機同 Google Sheet 雲端都有修改，請揀選要保留邊一個版本：</div>
+    <div class="conflict-box">
+      <div class="conflict-grid">
+        <div class="conflict-side local">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:#1d4ed8;margin-bottom:4px">📱 手機本機版本</div>
+            <div style="line-height:1.45">${localDesc}</div>
+          </div>
+          <button class="send-btn" style="margin-top:10px;width:100%" onclick="resolveConflictChoice('local')">保留手機版（覆蓋雲端）</button>
+        </div>
+        <div class="conflict-side remote">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:#047857;margin-bottom:4px">☁️ Google Sheet 最新版</div>
+            <div style="line-height:1.45">${remoteDesc}</div>
+          </div>
+          <button class="btn" style="background:#059669;margin-top:10px;width:100%" onclick="resolveConflictChoice('remote')">採用雲端版（放棄本地）</button>
+        </div>
+      </div>
+    </div>`;
+  m.classList.add("open");
+}
+
+async function resolveConflictChoice(choice){
+  const c=pendingConflicts.shift();
+  if(!c)return;
+  if(c.kind==="itin"){
+    const idx=db.itin.findIndex(x=>x.uid===c.uid);
+    if(choice==="local"){
+      const chosen={...c.localItem,_pendingSync:false,_baseSnapshot:undefined};
+      if(idx>=0)db.itin[idx]=chosen;
+      try{await postAPI({act:"editItin",rowIdx:c.rowIdx,row:[chosen.d,chosen.t,chosen.title,chosen.cat,chosen.note,chosen.price],vouchers:chosen.vouchers||[],driveUrl:chosen.driveUrl||""});}catch(e){}
+    }else{
+      const chosen={...c.remoteItem,_pendingSync:false,_baseSnapshot:undefined};
+      if(idx>=0)db.itin[idx]=chosen;
+    }
+  }else{
+    const idx=db.list.findIndex(x=>x.uid===c.uid);
+    if(choice==="local"){
+      const chosen={...c.localItem,_pendingSync:false,_baseSnapshot:undefined};
+      if(idx>=0)db.list[idx]=chosen;
+      try{
+        await postAPI({act:"editList",rowIdx:c.rowIdx,item:chosen.item,note:chosen.note,who:chosen.who,thumb:chosen.thumb||""});
+        await postAPI({act:"togList",rowIdx:c.rowIdx,done:Boolean(chosen.done)});
+      }catch(e){}
+    }else{
+      const chosen={...c.remoteItem,_pendingSync:false,_baseSnapshot:undefined};
+      if(idx>=0)db.list[idx]=chosen;
+    }
+  }
+  saveLocalCache();
+  render();
+  if(pendingConflicts.length>0){
+    openConflictModal();
+  }else{
+    closeM();
+    setSyncStatus("✅ 衝突已解決並完成同步");
+    showToast("✅ 已解決所有衝突");
+  }
+}
+
+async function initData(){
+  if(!confirm("確定匯入預設行程至試算表？"))return;
+  await postAPI({act:"init",rows:DEF});
+  syncNow(false);
+}
+
+function switchSec(s,el){
+  sec=s;
+  applyPageTheme();
+  if(s!=="itin")poolOpen=false;
+  if(s==="行李")luggagePerson=getDefaultLuggagePersonForRole();
+  if(s==="tools"){
+    if(selDate!=="全部" && TRIP_DAYS.includes(selDate))wxDay=selDate;
+    refreshLiveFxRates(true);
+  }
+  syncPoolBtn();
+  syncNavActive();
+  const isPhoto=(s==="photo");
+  document.getElementById("photoModeBar").classList.toggle("hidden",!isPhoto);
+  document.getElementById("photoFilters").classList.toggle("hidden",!isPhoto);
+  if(isPhoto && photoViewMode==="byPerson"){
+    const fWho=document.getElementById("fWho");
+    if(fWho)fWho.value=getDefaultPhotographer();
+  }
+  updateAuthUI();
+  render();
+}
+
+function setPhotoViewMode(mode){
+  photoViewMode=mode;
+  document.getElementById("pmByPerson").classList.toggle("on",mode==="byPerson");
+  document.getElementById("pmByDate").classList.toggle("on",mode==="byDate");
+  document.getElementById("pmAll").classList.toggle("on",mode==="all");
+  const fWho=document.getElementById("fWho");
+  if(mode==="byPerson" && fWho && (!fWho.value || fWho.value==="全部")){
+    fWho.value=getDefaultPhotographer();
+  }
+  render();
+}
+
+function renderPhotoCard(x){
+  let canDel=canDo("lockDelOtherPhotos")||(x.who==="👧 Zelda");
+  const isOpen=Boolean(openRows["ph_"+x.idx]);
+  return `
+  <div class="p-card ${isOpen?'open':''}">
+    <div class="p-card-hd" onclick="toggleRowOpen('ph_${x.idx}')">
+      <div><b>${x.loc||"精選相片"}</b> <span style="font-size:11px;color:#64748b">· ${x.d} · ${x.who}</span></div>
+      <span class="chev">${isOpen?"▾ 收起":"▸ 睇相"}</span>
+    </div>
+    <div class="p-card-body">
+      <div style="font-size:11px;color:#64748b">原圖檔名：${x.fname} · <span class="tag-vis">${visLabel(x.vis)}</span></div>
+      <img src="${x.img}" onclick="openImageViewer('${x.img}','${(x.loc||'精選相片').replace(/'/g,"'")}')">
+      <div class="acts">
+        <button class="mini-btn" onclick="cyclePhotoVis(${x.idx})">👁️ 切可見權限</button>
+        ${canDel?`<button class="del" onclick="delItem('delPhoto',${x.idx},'此相片')">🗑️ 刪除</button>`:""}
+      </div>
+    </div>
+  </div>`;
+}
+
+function memberSortRank(who){
+  const idx=PHOTO_MEMBER_ORDER.indexOf(who);
+  return idx===-1?99:idx;
+}
+
+function renderPhotoSection(box){
+  const locs=["全部",...new Set(db.photo.map(x=>x.loc).filter(Boolean))];
+  const locSel=document.getElementById("fLoc");
+  const curLoc=locSel.value;
+  locSel.innerHTML=locs.map(l=>`<option value="${l}">${l==="全部"?"全部地點":l}</option>`).join("");
+  if(locs.includes(curLoc))locSel.value=curLoc;
+
+  const whoSel=document.getElementById("fWho");
+  const whoVal=whoSel.value;
+  const locVal=locSel.value;
+  const baseVisible=db.photo.filter(x=>isItemVisibleToCurrentViewer({...x,type:"相簿"}) && (locVal==="全部"||x.loc===locVal));
+
+  if(photoViewMode==="byPerson"){
+    const targetWho=(whoVal && whoVal!=="全部")?whoVal:getDefaultPhotographer();
+    whoSel.style.display="";locSel.style.display="none";
+    const arr=baseVisible.filter(x=>x.who===targetWho);
+    if(!arr.length){box.innerHTML=`<div style="text-align:center;padding:20px;color:#64748b"><b>${targetWho}</b> 暫無相片，按右下角「＋」新增！</div>`;return;}
+    box.innerHTML=`<div class="member-divider">👤 ${targetWho} 全部相片（已忽略日子 · 共 ${arr.length} 張）</div>`+arr.map(renderPhotoCard).join("");
+    return;
+  }
+
+  if(photoViewMode==="byDate"){
+    whoSel.style.display="none";locSel.style.display="";
+    const dayFilter=(selDate==="全部")?null:selDate;
+    const arr=baseVisible.filter(x=>!dayFilter || x.d===dayFilter).sort((a,b)=>memberSortRank(a.who)-memberSortRank(b.who));
+    if(!arr.length){box.innerHTML=`<div style="text-align:center;padding:20px;color:#64748b">${dayFilter||"此日"} 暫無任何成員相片，按右下角「＋」新增！</div>`;return;}
+    let html=`<div class="member-divider">📅 ${dayFilter||"全部日子"} 全家相片（次序：Raymond → Zelda → Jennifer）</div>`;
+    PHOTO_MEMBER_ORDER.forEach(m=>{
+      const mPhotos=arr.filter(p=>p.who===m);
+      if(mPhotos.length)html+=`<div style="font-size:12px;font-weight:800;color:#065f46;margin:8px 0 4px">▸ ${m}（${mPhotos.length} 張）</div>`+mPhotos.map(renderPhotoCard).join("");
+    });
+    box.innerHTML=html;
+    return;
+  }
+
+  whoSel.style.display="none";locSel.style.display="";
+  let arr=baseVisible.filter(x=>(selDate==="全部"||x.d===selDate)).sort((a,b)=>memberSortRank(a.who)-memberSortRank(b.who));
+  if(!arr.length){box.innerHTML=`<div style="text-align:center;padding:20px;color:#64748b">符合條件嘅相片暫無，按右下角「＋」新增！</div>`;return;}
+  box.innerHTML=`<div class="member-divider">🗂️ 全部相片（${selDate} · 共 ${arr.length} 張）</div>`+arr.map(renderPhotoCard).join("");
+}
+
+function insertPoolItemAt(poolId, insertPos){
+  if(isZeldaReadOnlyItin())return showToast("🔒 Zelda 視角唯讀");
+  const idx=db.pool.findIndex(p=>p.id===poolId);
+  if(idx===-1)return;
+  const item=db.pool[idx];
+  const targetDay=(selDate==="全部")?TRIP_DAYS[0]:selDate;
+  const dayItems=db.itin.filter(x=>x.d===targetDay);
+  let calcTime=item.time||"15:00";
+  if(insertPos>0 && insertPos<=dayItems.length){
+    const prevT=dayItems[insertPos-1].t;
+    if(prevT && prevT.includes(":")){
+      const parts=prevT.split(":");
+      calcTime=String((parseInt(parts[0],10)+1)%24).padStart(2,'0')+":"+parts[1];
+    }
+  }else if(insertPos===0 && dayItems.length>0){
+    const nextT=dayItems[0].t;
+    if(nextT && nextT.includes(":")){
+      const parts=nextT.split(":");
+      calcTime=String(Math.max(0,parseInt(parts[0],10)-1)).padStart(2,'0')+":"+parts[1];
+    }
+  }
+
+  const newEntry={idx:Date.now(),uid:makeClientUid("itin"),d:targetDay,t:calcTime,title:item.title,cat:item.cat||"景點",note:item.note||"",price:item.price||"",emoji:"",lockedTime:false,driveUrl:"",vouchers:[],_pendingSync:true};
+  if(selDate==="全部")db.itin.push(newEntry);
+  else{
+    let count=0, globalIdx=db.itin.length;
+    for(let i=0;i<db.itin.length;i++){
+      if(db.itin[i].d===targetDay){
+        if(count===insertPos){globalIdx=i;break;}
+        count++;globalIdx=i+1;
+      }
+    }
+    db.itin.splice(globalIdx,0,newEntry);
+  }
+  db.pool.splice(idx,1);
+  saveLocalCache();syncPoolBtn();render();
+  scheduleAutoPush();
+  showToast(`✅ 已攝入「${newEntry.title}」，背景同步中`);
+}
+
+function reorderItinAt(itinIdx, targetPos){
+  if(isZeldaReadOnlyItin())return showToast("🔒 Zelda 視角唯讀");
+  const fromGlobalIdx=db.itin.findIndex(x=>x.idx===itinIdx);
+  if(fromGlobalIdx===-1)return;
+  const moving=db.itin[fromGlobalIdx];
+  const dayFilter=(selDate==="全部")?null:selDate;
+  const dayList=dayFilter?db.itin.filter(x=>x.d===dayFilter):[...db.itin];
+  const oldPosInDay=dayList.findIndex(x=>x.idx===itinIdx);
+  if(oldPosInDay===-1)return;
+
+  dayList.splice(oldPosInDay,1);
+  const clampedPos=Math.max(0, Math.min(dayList.length, targetPos>oldPosInDay?targetPos-1:targetPos));
+  dayList.splice(clampedPos,0,moving);
+
+  if(dayFilter){
+    const nextItin=[];let dPtr=0;
+    for(let i=0;i<db.itin.length;i++)nextItin.push(db.itin[i].d===dayFilter?dayList[dPtr++]:db.itin[i]);
+    db.itin=nextItin;
+  }else db.itin=dayList;
+
+  saveLocalCache();render();
+  showToast(`↕️ 已調整「${moving.title}」次序`);
+}
+
+function syncItemWithLuggage(rowIdx, nextDone){
+  const item=db.list.find(x=>x.idx===rowIdx);
+  if(!item)return;
+  const snap=makeListFingerprint(item);
+  item.done=nextDone;
+  markListPending(item, snap);
+  if(nextDone){
+    const exists=db.list.some(x=>x.type==="行李" && x.fromSourceIdx===item.idx);
+    if(!exists){
+      const bagOwner=normalizeLuggageOwner(item.luggageOwner, item.who);
+      item.luggageOwner=bagOwner;
+      const whoTag=item.who?`買畀 ${item.who}`:"";
+      const luggageNote=(item.note?item.note+" · ":"")+(whoTag?`${whoTag}（入 ${bagOwner} 行李）`:`入 ${bagOwner} 行李`);
+      db.list.unshift({idx:Date.now(),uid:makeClientUid("lug"),type:"行李",fromSourceIdx:item.idx,who:bagOwner,item:item.item,note:luggageNote,price:"",consumable:Boolean(item.consumable),done:false,thumb:item.thumb||"",vis:normalizeVis(item.vis),_pendingSync:true});
+    }
+    showToast(`🧳 已加入 ${item.luggageOwner} 行李`);
+  }else{
+    db.list.filter(x=>x.type==="行李" && x.fromSourceIdx===item.idx).forEach(x=>{
+      if(x.idx<100000)db.pendingDeletes.push({act:"delList",rowIdx:x.idx});
+    });
+    db.list=db.list.filter(x=>!(x.type==="行李" && x.fromSourceIdx===item.idx));
+    showToast("↩️ 已從行李撤銷");
+  }
+  saveLocalCache();render();
+}
+
+function flyLuggageToShop(rowIdx){
+  const item=db.list.find(x=>x.idx===rowIdx);
+  if(!item)return;
+  const snap=makeListFingerprint(item);
+  item.type="購物";item.done=false;
+  item.luggageOwner=normalizeLuggageOwner(item.who, item.who);
+  delete item.fromSourceIdx;
+  item.note=(item.note?item.note+" · ":"")+"由行李調回購物";
+  markListPending(item, snap);
+  saveLocalCache();render();
+  showToast("🛍️ 已調回購物清單");
+}
+
+function swapItinBackToPool(itinIdx){
+  if(isZeldaReadOnlyItin())return showToast("🔒 Zelda 視角唯讀");
+  const idx=db.itin.findIndex(x=>x.idx===itinIdx);
+  if(idx===-1)return;
+  const item=db.itin[idx];
+  db.pool.unshift({id:"p"+Date.now(),title:item.title,cat:item.cat||"景點",time:item.t||"15:00",note:(item.note?item.note+" · ":"")+"（由 "+item.d+" 調回）",price:item.price||""});
+  db.itin.splice(idx,1);
+  if(itinIdx<100000)db.pendingDeletes.push({act:"delItin",rowIdx:itinIdx});
+  saveLocalCache();syncPoolBtn();render();
+  scheduleAutoPush();
+}
+
+function buildEmojiPickerHtml(inputId, currentVal){
+  const cur=currentVal||"";
+  const chips=QUICK_CARD_EMOJIS.map(em=>{
+    if(em==="AUTO")return `<button type="button" class="emoji-pick-btn ${cur===""?"active":""}" style="font-size:11px;font-weight:700" onclick="pickCardEmoji('${inputId}','',this)">預設</button>`;
+    if(em==="NONE")return `<button type="button" class="emoji-pick-btn ${cur==="NONE"?"active":""}" style="font-size:11px;font-weight:700" onclick="pickCardEmoji('${inputId}','NONE',this)">無圖</button>`;
+    return `<button type="button" class="emoji-pick-btn ${cur===em?"active":""}" onclick="pickCardEmoji('${inputId}','${em}',this)">${em}</button>`;
+  }).join("");
+  return `
+    <div style="display:flex;gap:6px;align-items:center">
+      <input id="${inputId}" value="${cur==="NONE"?"":cur.replace(/"/g,"&quot;")}" placeholder="留空＝自動跟分類／或直接打 Emoji" style="flex:1">
+      <span id="${inputId}_preview" style="font-size:28px;width:38px;text-align:center">${cur==="NONE"?"🚫":(cur||"✨")}</span>
+    </div>
+    <div class="emoji-chip-bar">${chips}</div>`;
+}
+
+function pickCardEmoji(inputId, val, btnEl){
+  const inp=document.getElementById(inputId);
+  const prev=document.getElementById(inputId+"_preview");
+  if(inp){
+    inp.value=(val==="NONE")?"":val;
+    inp.dataset.noneFlag=(val==="NONE")?"1":"";
+  }
+  if(prev)prev.innerText=(val==="NONE")?"🚫":(val||"✨");
+  if(btnEl && btnEl.parentElement){
+    btnEl.parentElement.querySelectorAll(".emoji-pick-btn").forEach(b=>b.classList.remove("active"));
+    btnEl.classList.add("active");
+  }
+}
+
+function openEditItinModal(itinIdx){
+  if(isZeldaReadOnlyItin())return showToast("🔒 Zelda 視角唯讀");
+  const item=db.itin.find(x=>x.idx===itinIdx);
+  if(!item)return;
+  draftItinVouchers=Array.isArray(item.vouchers)?[...item.vouchers]:[];
+  const cats=["景點","餐飲","住宿","交通","航班","購物"];
+  const m=document.getElementById("modal"), mc=document.getElementById("mContent");
+  mc.innerHTML=`
+    <h3>✏️ 編輯行程、圖案 & 憑證</h3>
+    <div class="fld"><label>日期</label><select id="eiDay">${TRIP_DAYS.map(d=>`<option value="${d}" ${d===item.d?"selected":""}>${d}</option>`).join("")}</select></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div class="fld"><label>時間</label><input id="eiTime" value="${(item.t||"").replace(/"/g,"&quot;")}" placeholder="14:15"></div>
+      <div class="fld"><label>分類</label><select id="eiCat">${cats.map(c=>`<option value="${c}" ${c===item.cat?"selected":""}>${c}</option>`).join("")}</select></div>
+    </div>
+    <div class="perm-row" style="background:#fef2f2;border-color:#fecaca;margin-bottom:8px">
+      <span>🔒 鎖定此時間（死線預約，禁止自動排程改動）</span>
+      <input type="checkbox" id="eiLockTime" ${item.lockedTime?"checked":""} style="width:18px;height:18px">
+    </div>
+    <div class="fld"><label>地點 / 活動名稱</label><input id="eiTitle" value="${(item.title||"").replace(/"/g,"&quot;")}"></div>
+    <div class="fld">
+      <label>🎨 卡片右側大圖案（留空自動跟分類；亦可自訂如 ♨️ 🚗 🏡 🏯）</label>
+      ${buildEmojiPickerHtml("eiEmoji", item.emoji||"")}
+    </div>
+    <div class="fld"><label>預算／金額（例如 ¥15,000 或 HK$2,400）</label><input id="eiPrice" value="${(item.price||"").replace(/"/g,"&quot;")}"></div>
+    <div class="fld"><label>備註 / 預約編號（寫「已買／已訂」會自動消除待辦提醒）</label><textarea id="eiNote" rows="3">${item.note||""}</textarea></div>
+    <div class="fld">
+      <label>🔗 Google Drive 原圖／資料夾連結（放大憑證時可一撳開 Full Size 原檔）</label>
+      <input id="eiDriveUrl" value="${(item.driveUrl||"").replace(/"/g,"&quot;")}" placeholder="貼上 https://drive.google.com/... 原圖或憑證資料夾連結" oninput="renderItinVoucherEditPreview()">
+    </div>
+    <div class="fld">
+      <label>📎 附加高清憑證截圖（1400px 清晰壓縮，最多 4 張）</label>
+      <input type="file" id="eiVoucherInput" accept="image/*" multiple style="display:none" onchange="handleItinVoucherFiles(this.files)">
+      <button type="button" class="mini-btn" style="background:#dbeafe;border-color:#93c5fd;color:#1e3a8a;padding:7px 11px;font-size:12px" onclick="document.getElementById('eiVoucherInput').click()">📷 揀選截圖／影相上載</button>
+      <div id="itinVoucherPreviewWrap"></div>
+    </div>
+    <div class="m-btns">
+      <button onclick="closeM()">取消</button>
+      <button class="btn" style="background:var(--p)" onclick="saveEditItinModal(${itinIdx})">儲存並自動同步</button>
+    </div>`;
+  renderItinVoucherEditPreview();
+  m.classList.add("open");
+}
+
+function saveEditItinModal(itinIdx){
+  const item=db.itin.find(x=>x.idx===itinIdx);
+  if(!item)return;
+  const title=document.getElementById("eiTitle").value.trim();
+  if(!title)return alert("請填地點或活動名稱");
+  const snap=makeItinFingerprint(item);
+  const emojiInp=document.getElementById("eiEmoji");
+  const rawEmoji=emojiInp.dataset.noneFlag==="1"?"NONE":(emojiInp.value||"").trim();
+  const cleanDrive=normalizeExternalUrl(document.getElementById("eiDriveUrl")?.value||"");
+  item.d=document.getElementById("eiDay").value;
+  item.t=document.getElementById("eiTime").value.trim()||"12:00";
+  item.lockedTime=Boolean(document.getElementById("eiLockTime")?.checked);
+  if(!db.lockedTimesByKey)db.lockedTimesByKey={};
+  if(item.lockedTime)db.lockedTimesByKey[getCardKey(item)]=item.t;
+  else delete db.lockedTimesByKey[getCardKey(item)];
+  item.cat=document.getElementById("eiCat").value;
+  item.title=title;
+  item.emoji=rawEmoji;
+  if(!db.cardEmojisByKey)db.cardEmojisByKey={};
+  if(rawEmoji)db.cardEmojisByKey[getCardKey(item)]=rawEmoji;
+  else delete db.cardEmojisByKey[getCardKey(item)];
+  item.driveUrl=cleanDrive;
+  if(!db.driveUrlsByKey)db.driveUrlsByKey={};
+  if(cleanDrive)db.driveUrlsByKey[getCardKey(item)]=cleanDrive;
+  else delete db.driveUrlsByKey[getCardKey(item)];
+  item.price=document.getElementById("eiPrice").value.trim();
+  item.note=document.getElementById("eiNote").value.trim();
+  item.vouchers=[...draftItinVouchers];
+  markItinPending(item, snap);
+  draftItinVouchers=[];
+  openRows["itin_"+itinIdx]=true;
+  saveLocalCache();
+  closeM();
+  render();
+  showToast(item.lockedTime?`🔒 已鎖定時間 ${item.t} 並儲存，背景同步中...`:"⏳ 已儲存，背景自動上傳至 Google Sheet...");
+}
+
+function editItinPrice(itinIdx){
+  if(isZeldaReadOnlyItin())return showToast("🔒 Zelda 視角唯讀");
+  const item=db.itin.find(x=>x.idx===itinIdx);
+  if(!item)return;
+  const nextVal=prompt(`輸入「${item.title}」預算／支出金額（例如 ¥15000 或 HK$2400，留空清除）：`, item.price||"");
+  if(nextVal===null)return;
+  const snap=makeItinFingerprint(item);
+  item.price=nextVal.trim();
+  markItinPending(item, snap);
+  saveLocalCache();render();
+  showToast(item.price?`💴 已更新金額：${item.price}`:"已清除金額");
+}
+
+function editListPrice(rowIdx){
+  const item=db.list.find(x=>x.idx===rowIdx);
+  if(!item)return;
+  const nextVal=prompt(`輸入「${item.item}」金額（例如 ¥3500 或 HK$280，留空清除）：`, item.price||"");
+  if(nextVal===null)return;
+  const snap=makeListFingerprint(item);
+  item.price=nextVal.trim();
+  markListPending(item, snap);
+  saveLocalCache();render();
+  showToast(item.price?`💴 已更新金額：${item.price}`:"已清除金額");
+}
+
+function openEditLuggageModal(rowIdx){
+  const item=db.list.find(x=>x.idx===rowIdx);
+  if(!item)return;
+  draftThumbData=item.thumb||"";
+  const curBag=normalizeLuggageOwner(item.who, item.who);
+  const m=document.getElementById("modal"), mc=document.getElementById("mContent");
+  mc.innerHTML=`
+    <h3>✏️ 編輯行李項目 & 相片 Icon</h3>
+    <div class="fld"><label>項目名稱</label><input id="elItem" value="${(item.item||"").replace(/"/g,"&quot;")}"></div>
+    <div class="fld"><label>數量 / 備註</label><input id="elNote" value="${(item.note||"").replace(/"/g,"&quot;")}" placeholder="例如：2 件 / 放隨身背囊"></div>
+    <div class="fld"><label>行李歸屬</label><select id="elBagOwner">${buildLuggageOwnerOptionsHtml(curBag)}</select></div>
+    <div class="fld"><label>👁️ 畀邊個睇？</label><select id="elVisSel">${buildVisOptionsHtml(item.vis)}</select></div>
+    <div class="fld">
+      <label>📷 物品相片 Icon（執喼一眼認得）</label>
+      <input type="file" id="gsCamInput" accept="image/*" style="display:none" onchange="handleDraftIconFile(this.files[0])">
+      <div class="cam-box">
+        <img id="gsThumbPreview" class="cam-preview" src="${draftThumbData}" style="display:${draftThumbData?'block':'none'}">
+        <div style="flex:1;display:flex;gap:6px">
+          <button type="button" class="mini-btn" style="background:#dbeafe;border-color:#93c5fd;color:#1e3a8a;padding:6px 10px;font-size:12px" onclick="document.getElementById('gsCamInput').click()">📷 影相／揀相</button>
+          <button type="button" class="mini-btn" onclick="clearDraftIcon()">清除相片</button>
+        </div>
+      </div>
+    </div>
+    <div class="m-btns">
+      <button onclick="closeM()">取消</button>
+      <button class="btn" style="background:var(--p)" onclick="saveEditLuggageModal(${rowIdx})">儲存修改</button>
+    </div>`;
+  m.classList.add("open");
+}
+
+function saveEditLuggageModal(rowIdx){
+  const item=db.list.find(x=>x.idx===rowIdx);
+  if(!item)return;
+  const title=document.getElementById("elItem").value.trim();
+  if(!title)return alert("請填項目名稱");
+  const snap=makeListFingerprint(item);
+  item.item=title;
+  item.note=document.getElementById("elNote").value.trim();
+  item.who=normalizeLuggageOwner(document.getElementById("elBagOwner").value, "共用");
+  item.vis=normalizeVis(document.getElementById("elVisSel").value);
+  item.thumb=draftThumbData||"";
+  markListPending(item, snap);
+  draftThumbData="";
+  saveLocalCache();
+  closeM();
+  render();
+  showToast("⏳ 已更新行李，背景自動同步中...");
+}
+
+function buildRecipientOptionsHtml(selectedWho){
+  const opts=db.recipients.map(r=>`<option value="${r.replace(/"/g,"&quot;")}" ${r===selectedWho?"selected":""}>${r}</option>`).join("");
+  return opts+`<option value="__CUSTOM__">＋ 輸入新人物...</option>`;
+}
+
+function buildLuggageOwnerOptionsHtml(selectedOwner){
+  const clean=normalizeLuggageOwner(selectedOwner, selectedOwner);
+  return LUGGAGE_OWNERS.map(o=>`<option value="${o}" ${o===clean?"selected":""}>${o} 行李</option>`).join("");
+}
+
+function buildVisOptionsHtml(selectedVis){
+  const v=normalizeVis(selectedVis);
+  return `
+    <option value="ALL" ${v==="ALL"?"selected":""}>👁️ 全部人可見</option>
+    <option value="Raymond" ${v==="Raymond"?"selected":""}>只限 Raymond</option>
+    <option value="Jennifer" ${v==="Jennifer"?"selected":""}>只限 Jennifer</option>
+    <option value="Zelda" ${v==="Zelda"?"selected":""}>只限 Zelda（阿女）</option>
+    <option value="HIDDEN" ${v==="HIDDEN"?"selected":""}>🙈 隱藏（驚喜／暫不公開）</option>`;
+}
+
+function handleWhoSelectChange(selectId, customInputId, luggageSelectId){
+  const sel=document.getElementById(selectId);
+  const inp=document.getElementById(customInputId);
+  if(sel && inp){inp.style.display=sel.value==="__CUSTOM__"?"block":"none";if(sel.value==="__CUSTOM__")inp.focus();}
+  if(luggageSelectId && sel){
+    const currentWho=sel.value==="__CUSTOM__"?(inp?inp.value.trim():""):sel.value;
+    const bagSel=document.getElementById(luggageSelectId);
+    if(bagSel)bagSel.value=normalizeLuggageOwner(currentWho, currentWho);
+  }
+}
+
+function resolveWhoFromModal(selectId, customInputId, directInputId){
+  if(directInputId){
+    const dInp=document.getElementById(directInputId);
+    if(dInp && dInp.value.trim()){const v=dInp.value.trim();registerRecipient(v);return v;}
+  }
+  const sel=document.getElementById(selectId);
+  const inp=document.getElementById(customInputId);
+  if(!sel)return "未定";
+  if(sel.value==="__CUSTOM__"){
+    const val=inp?inp.value.trim():"";
+    if(val){registerRecipient(val);return val;}
+    return "未定";
+  }
+  return sel.value||"未定";
+}
+
+function openAddGiftForPerson(personName){
+  openAdd();
+  const typeSel=document.getElementById("gsType");
+  if(typeSel)typeSel.value="手信";
+  const whoSel=document.getElementById("gsWhoSel");
+  if(whoSel && personName){
+    registerRecipient(personName);
+    whoSel.innerHTML=buildRecipientOptionsHtml(personName);
+    whoSel.value=personName;
+    handleWhoSelectChange("gsWhoSel","gsWhoCustom","gsBagOwner");
+  }
+}
+
+function openEditWho(rowIdx){
+  const item=db.list.find(x=>x.idx===rowIdx);
+  if(!item)return;
+  draftThumbData=item.thumb||"";
+  const curBag=normalizeLuggageOwner(item.luggageOwner, item.who);
+  const m=document.getElementById("modal"), mc=document.getElementById("mContent");
+  mc.innerHTML=`
+    <h3>✏️ 編輯項目、歸屬與相片</h3>
+    <div class="fld"><label>項目名稱</label><input id="editItemName" value="${(item.item||"").replace(/"/g,"&quot;")}"></div>
+    <div class="fld">
+      <label>買畀邊個（已收錄 ${db.recipients.length} 個對象）</label>
+      <select id="editWhoSel" onchange="handleWhoSelectChange('editWhoSel','editWhoCustom')">${buildRecipientOptionsHtml(item.who||"")}</select>
+      <input id="editWhoCustom" style="display:none;margin-top:6px" placeholder="輸入新對象名稱">
+    </div>
+    <div class="fld"><label>或直接改寫／填寫買畀邊個</label><input id="editWhoDirect" value="${(item.who||"").replace(/"/g,"&quot;")}" placeholder="例如：外母 / 同事"></div>
+    <div class="fld"><label>金額（例如 ¥3,500 或 HK$280）</label><input id="editPriceDirect" value="${(item.price||"").replace(/"/g,"&quot;")}" placeholder="¥3,500"></div>
+    <div class="fld"><label>備註</label><input id="editNoteDirect" value="${(item.note||"").replace(/"/g,"&quot;")}"></div>
+    <div class="fld"><label>歸入邊個行李（Raymond / Jennifer / Zelda / 共用）</label><select id="editBagOwner">${buildLuggageOwnerOptionsHtml(curBag)}</select></div>
+    <div class="fld"><label>👁️ 呢件 Item 畀邊個睇？</label><select id="editVisSel">${buildVisOptionsHtml(item.vis)}</select></div>
+    <div class="fld">
+      <label>📷 相片 Icon</label>
+      <input type="file" id="gsCamInput" accept="image/*" style="display:none" onchange="handleDraftIconFile(this.files[0])">
+      <div class="cam-box">
+        <img id="gsThumbPreview" class="cam-preview" src="${draftThumbData}" style="display:${draftThumbData?'block':'none'}">
+        <div style="flex:1;display:flex;gap:6px">
+          <button type="button" class="mini-btn" style="background:#dbeafe;border-color:#93c5fd;color:#1e3a8a;padding:6px 10px;font-size:12px" onclick="document.getElementById('gsCamInput').click()">📷 影相／揀相</button>
+          <button type="button" class="mini-btn" onclick="clearDraftIcon()">清除相片</button>
+        </div>
+      </div>
+    </div>
+    <div class="m-btns"><button onclick="closeM()">取消</button><button class="btn" style="background:var(--p)" onclick="saveEditWho(${rowIdx})">儲存</button></div>`;
+  m.classList.add("open");
+}
+
+function saveEditWho(rowIdx){
+  const item=db.list.find(x=>x.idx===rowIdx);
+  if(!item)return;
+  const snap=makeListFingerprint(item);
+  const newName=(document.getElementById("editItemName")?.value||"").trim();
+  if(newName)item.item=newName;
+  const finalWho=resolveWhoFromModal("editWhoSel","editWhoCustom","editWhoDirect");
+  const bagSel=document.getElementById("editBagOwner");
+  const visSel=document.getElementById("editVisSel");
+  const priceInp=document.getElementById("editPriceDirect");
+  const noteInp=document.getElementById("editNoteDirect");
+  const finalBag=normalizeLuggageOwner(bagSel?bagSel.value:finalWho, finalWho);
+  const finalVis=normalizeVis(visSel?visSel.value:"ALL");
+  registerRecipient(finalWho);
+  item.who=finalWho;item.luggageOwner=finalBag;item.vis=finalVis;
+  item.thumb=draftThumbData||"";
+  draftThumbData="";
+  if(priceInp)item.price=priceInp.value.trim();
+  if(noteInp)item.note=noteInp.value.trim();
+  markListPending(item, snap);
+
+  const linkedLuggage=db.list.find(x=>x.type==="行李" && x.fromSourceIdx===rowIdx);
+  if(linkedLuggage){
+    const lSnap=makeListFingerprint(linkedLuggage);
+    linkedLuggage.item=item.item;
+    linkedLuggage.who=finalBag;linkedLuggage.vis=finalVis;linkedLuggage.thumb=item.thumb;
+    linkedLuggage.note=(item.note?item.note+" · ":"")+`買畀 ${finalWho}（入 ${finalBag} 行李）`;
+    markListPending(linkedLuggage, lSnap);
+  }
+  saveLocalCache();closeM();render();
+  showToast("⏳ 已更新，背景自動同步中...");
+}
+
+function openManageRecipients(){
+  const m=document.getElementById("modal"), mc=document.getElementById("mContent");
+  mc.innerHTML=`
+    <h3>👥 管理「要買手信嘅人」名單（共 ${db.recipients.length} 人）</h3>
+    <div class="fld">
+      <label>新增對象名稱</label>
+      <div style="display:flex;gap:6px">
+        <input id="newRecInput" placeholder="例如：外母 / 第9位朋友">
+        <button class="btn" style="background:var(--p);white-space:nowrap" onclick="addRecipientFromModal()">＋ 加入</button>
+      </div>
+    </div>
+    <div>
+      ${db.recipients.map((r,i)=>`
+        <div style="display:flex;justify-content:space-between;align-items:center;background:#f8fafc;padding:6px 8px;border-radius:7px;margin-bottom:5px;font-size:12px">
+          <span>#${i+1} <b>${r}</b></span>
+          <button class="del" onclick="removeRecipient('${r.replace(/'/g,"'")}')">移除</button>
+        </div>`).join("")}
+    </div>
+    <div class="m-btns"><button onclick="closeM()">完成</button></div>`;
+  m.classList.add("open");
+}
+
+function addRecipientFromModal(){
+  const val=(document.getElementById("newRecInput")?.value||"").trim();
+  if(!val)return alert("請輸入名稱");
+  registerRecipient(val);saveLocalCache();openManageRecipients();render();
+}
+
+function removeRecipient(name){
+  db.recipients=db.recipients.filter(x=>x!==name);
+  if(!db.recipients.length)db.recipients=["共用"];
+  saveLocalCache();openManageRecipients();render();
+}
+
+function renderGiftShop(box){
+  const gifts=db.list.filter(x=>x.type==="手信" && isItemVisibleToCurrentViewer(x));
+  const shops=db.list.filter(x=>x.type==="購物" && isItemVisibleToCurrentViewer(x));
+  const allPeople=[...new Set([...(Array.isArray(db.recipients)?db.recipients:[]),...gifts.map(g=>g.who).filter(Boolean)])];
+  const peopleStatus=allPeople.map(person=>{
+    const pGifts=gifts.filter(g=>g.who===person);
+    const pending=pGifts.filter(g=>!g.done);
+    const done=pGifts.filter(g=>g.done);
+    return {person,pGifts,pending,done,isCompleted:pGifts.length>0 && pending.length===0};
+  });
+  const totalPeopleCount=peopleStatus.length;
+  const remainingPeopleCount=peopleStatus.filter(p=>!p.isCompleted).length;
+  const remainingGiftItemsCount=gifts.filter(g=>!g.done).length;
+
+  const personRowsHtml=peopleStatus.map(ps=>{
+    const statusBadge=!ps.pGifts.length?`<span class="badge" style="background:#fef3c7;color:#b45309">未定手信</span>`:ps.isCompleted?`<span class="badge" style="background:#d1fae5;color:#065f46">✅ 已買齊</span>`:`<span class="badge" style="background:#fee2e2;color:#b91c1c">⏳ 仲爭 ${ps.pending.length} 份</span>`;
+    const detailTxt=!ps.pGifts.length?`未有指定手信項目（可撳右邊「＋ 加手信」）`:[...ps.pending.map(g=>`未買：<b>${g.item}</b>`),...ps.done.map(g=>`<span style="opacity:.65;text-decoration:line-through">已買：${g.item}</span>`)].join(" · ");
+    return `<div class="person-row-card"><div class="person-row-hd"><div><span class="person-name">${ps.person}</span> ${statusBadge}</div><button class="mini-btn" onclick="openAddGiftForPerson('${ps.person.replace(/'/g,"'")}')">＋ 加手信</button></div><div class="person-items">${detailTxt}</div></div>`;
+  }).join("");
+
+  const giftHeroHtml=`
+    <div class="gift-hero">
+      <div class="gift-hero-grid">
+        <div class="stat-pill"><div class="stat-num main">${totalPeopleCount} 人</div><div class="stat-lbl">要買手信對象</div></div>
+        <div class="stat-pill"><div class="stat-num warn">仲爭 ${remainingPeopleCount} 人</div><div class="stat-lbl">未買齊（共差 ${remainingGiftItemsCount} 份）</div></div>
+      </div>
+      <button class="people-toggle-btn" onclick="giftPeopleExpanded=!giftPeopleExpanded;render()">
+        <span>${giftPeopleExpanded?"▾":"▸"} 按入睇 ${totalPeopleCount} 位手信對象明細（目前 ${remainingPeopleCount} 人未買齊）</span>
+        <span style="font-size:11px;color:#be185d">${giftPeopleExpanded?"收起":"展開"}</span>
+      </button>
+      <div class="people-detail-wrap ${giftPeopleExpanded?'open':''}">${personRowsHtml}</div>
+    </div>`;
+
+  const giftHtml=`
+  <div class="sec-zone">
+    <div class="sec-zone-hd">
+      <span>🎁 手信總覽（撳行睇 Detail）</span>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        <button class="mini-btn" onclick="openManageRecipients()">👥 名單 (${allPeople.length})</button>
+        <button class="mini-btn" onclick="showGiftPrices=!showGiftPrices;render()">${showGiftPrices?"🙈 隱藏價錢":"👁️ 顯示價錢"}</button>
+      </div>
+    </div>
+    ${giftHeroHtml}
+    ${gifts.length===0?'<div style="font-size:12px;color:#64748b;padding:6px">目前視角下無已建立手信項目，可喺上面展開對象撳「＋ 加手信」。</div>':gifts.map(x=>{
+      const bagOwner=normalizeLuggageOwner(x.luggageOwner, x.who);
+      const isOpen=Boolean(openRows["list_"+x.idx]);
+      return `<div class="chk-row ${x.done?'done':''} ${isOpen?'open':''}">
+        <div class="chk-head" onclick="toggleRowOpen('list_${x.idx}')">
+          <input type="checkbox" ${x.done?'checked':''} onclick="event.stopPropagation()" onchange="syncItemWithLuggage(${x.idx},this.checked)">
+          ${renderItemIcon(x)}
+          <div style="flex:1;min-width:0"><div class="chk-title">${x.item}</div><div style="font-size:11px;color:#64748b;margin-top:2px">畀：${x.who||"未定"} · ${x.done?"已入行李":"未買"}</div></div>
+          <span class="chev">${isOpen?"▾":"▸"}</span>
+        </div>
+        <div class="chk-detail">
+          <div style="margin-bottom:6px"><span class="tag-bag">行李：${bagOwner}</span><span class="tag-vis">${visLabel(x.vis)}</span>${showGiftPrices && x.price?`<span class="tag-price">${x.price}</span>`:""}</div>
+          ${x.note?`<div style="margin-bottom:8px">${x.note}</div>`:""}
+          <div class="acts">
+            <button class="mini-btn" onclick="openEditWho(${x.idx})">✏️ 編輯／加相</button>
+            <button class="send-btn ${x.done?'sent':''}" onclick="syncItemWithLuggage(${x.idx},${!x.done})">${x.done?'↩️ 撤銷行李':'🧳 飛去行李'}</button>
+            <button class="del" onclick="delLocalList(${x.idx})">🗑️</button>
+          </div>
+        </div>
+      </div>`;
+    }).join("")}
+  </div>`;
+
+  const shopHtml=`
+  <div class="sec-zone">
+    <div class="sec-zone-hd"><span>🛍️ 購物 & 消耗品（撳行睇 Detail）</span><span style="font-size:11px;color:#be185d;font-weight:700">${shops.length} 項</span></div>
+    ${shops.length===0?'<div style="font-size:12px;color:#64748b;padding:8px">目前視角下暫無購物／消耗品項目。</div>':shops.map(x=>{
+      const bagOwner=normalizeLuggageOwner(x.luggageOwner, x.who);
+      const isOpen=Boolean(openRows["list_"+x.idx]);
+      return `<div class="chk-row ${x.done?'done':''} ${isOpen?'open':''}">
+        <div class="chk-head" onclick="toggleRowOpen('list_${x.idx}')">
+          <input type="checkbox" ${x.done?'checked':''} onclick="event.stopPropagation()" onchange="syncItemWithLuggage(${x.idx},this.checked)">
+          ${renderItemIcon(x)}
+          <div style="flex:1;min-width:0"><div class="chk-title">${x.item}</div><div style="font-size:11px;color:#64748b;margin-top:2px">${x.who||"未定"} · ${bagOwner}行李${x.price?" · "+x.price:""}</div></div>
+          <span class="chev">${isOpen?"▾":"▸"}</span>
+        </div>
+        <div class="chk-detail">
+          <div style="margin-bottom:6px"><span class="tag-vis">${visLabel(x.vis)}</span>${x.consumable?'<span class="tag-consumable">消耗品</span>':""}</div>
+          ${x.note?`<div style="margin-bottom:8px">${x.note}</div>`:""}
+          <div class="acts">
+            <button class="mini-btn" onclick="openEditWho(${x.idx})">✏️ 編輯／加相</button>
+            <button class="send-btn ${x.done?'sent':''}" onclick="syncItemWithLuggage(${x.idx},${!x.done})">${x.done?'↩️ 撤銷行李':'🧳 飛去行李'}</button>
+            <button class="del" onclick="delLocalList(${x.idx})">🗑️</button>
+          </div>
+        </div>
+      </div>`;
+    }).join("")}
+  </div>`;
+
+  box.innerHTML=giftHtml+shopHtml;
+}
+
+function renderLuggage(box){
+  const people=["全部",...LUGGAGE_OWNERS];
+  const personBar=`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center;background:#fff;padding:8px 10px;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.06)"><span style="font-size:12px;font-weight:700;color:#475569">行李歸屬：</span>${people.map(p=>`<button class="wx-btn ${luggagePerson===p?'on':''}" style="margin:0" onclick="luggagePerson='${p}';render()">${p}</button>`).join("")}</div>`;
+  const canEditCore=canDo("lockEditCore");
+  const groupsHtml=LUGGAGE_OWNERS.map(owner=>{
+    const items=db.list.filter(x=>x.type==="行李" && isItemVisibleToCurrentViewer(x) && normalizeLuggageOwner(x.who,x.who)===owner);
+    const coreItems=db.coreLuggage.filter(c=>normalizeLuggageOwner(c.who,c.who)===owner);
+    const isOpen=(coreExpandedPerson===owner);
+    return `<div class="core-person-group"><div class="core-person-hd" onclick="coreExpandedPerson=(coreExpandedPerson==='${owner}'?'':'${owner}');render()"><span>${isOpen?"▾":"▸"} ${owner} 必帶底線（${coreItems.length} 項）</span><span style="font-size:11px;color:#475569;font-weight:600">目前清單已有 ${items.length} 件</span></div>${isOpen?`<div>${coreItems.length===0?`<div style="padding:8px 10px;font-size:11px;color:#64748b;background:#fff">暫無設定 ${owner} 必帶底線</div>`:coreItems.map(c=>{
+      const subs=Array.isArray(c.subs)?c.subs:[];
+      return `<div class="core-item-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><div><b>${c.item}</b> <span style="color:#64748b">${c.note?`· ${c.note}`:""}</span></div><div style="display:flex;gap:4px;flex-wrap:wrap"><button class="mini-btn" onclick="openAddCoreSub('${c.id}')">＋ 配件</button><button class="send-btn" onclick="addCoreBundleToLuggage('${c.id}')">${subs.length?`＋ 連配件補入(${subs.length+1})`:"＋ 補入清單"}</button></div></div>${subs.length?`<div class="core-sub-list">${subs.map(s=>`<div class="core-sub-row"><span>↳ <b>${s.name}</b> <span style="color:#0369a1">(${s.qty})</span></span><div style="display:flex;gap:4px"><button class="mini-btn" onclick="addSingleSubToLuggage('${c.id}','${s.id}')">＋ 單件補入</button>${canEditCore?`<button class="del" onclick="delCoreSub('${c.id}','${s.id}')">✕</button>`:""}</div></div>`).join("")}</div>`:""}</div>`;
+    }).join("")}</div>`:""}</div>`;
+  }).join("");
+
+  const coreBox=`<div class="core-accordion-bar" onclick="corePanelOpen=!corePanelOpen;render()"><div><div style="font-weight:800;font-size:13px;color:#5b21b6">${corePanelOpen?"▾":"▸"} 🛡️ 必帶基本行李底線（按人收合 · 支援配件清單）</div><div style="font-size:11px;color:#475569">${corePanelOpen?"點擊人名展開細項（如相機鏡頭、電池、SD卡）":"平時收埋唔阻位，撳開先按人名補入清單"}</div></div><div style="display:flex;gap:5px" onclick="event.stopPropagation()">${canEditCore?`<button class="mini-btn" onclick="openEditCoreLuggage()">✏️ 編輯</button>`:""}${canEditCore?`<button class="del" onclick="hardResetLuggage()">♻️ 重設</button>`:""}</div></div>${corePanelOpen?`<div class="sec-zone" style="padding:9px">${groupsHtml}</div>`:""}`;
+  let arr=db.list.filter(x=>x.type==="行李" && isItemVisibleToCurrentViewer(x));
+  if(luggagePerson!=="全部")arr=arr.filter(x=>normalizeLuggageOwner(x.who, x.who)===luggagePerson);
+  const canDelLuggage=canDo("lockDelLuggage");
+  const listHtml=arr.length===0?`<div style="text-align:center;padding:20px;color:#64748b">此行李歸屬下暫無項目</div>`:arr.map(x=>{
+    const isOpen=Boolean(openRows["lug_"+x.idx]);
+    return `<div class="chk-row ${x.done?'done':''} ${isOpen?'open':''}">
+      <div class="chk-head" onclick="toggleRowOpen('lug_${x.idx}')">
+        <input type="checkbox" ${x.done?'checked':''} onclick="event.stopPropagation()" onchange="xDone(${x.idx},this.checked)">
+        ${renderItemIcon(x)}
+        <div style="flex:1;min-width:0"><div class="chk-title">${x.item}</div><div style="font-size:11px;color:#64748b;margin-top:2px">${normalizeLuggageOwner(x.who, x.who)} 行李${x.note?" · "+x.note:""}</div></div>
+        <span class="chev">${isOpen?"▾":"▸"}</span>
+      </div>
+      <div class="chk-detail">
+        <div style="margin-bottom:8px"><span class="tag-vis">${visLabel(x.vis)}</span></div>
+        <div class="acts">
+          <div style="display:flex;gap:4px;flex-wrap:wrap">
+            <button class="send-btn" onclick="openEditLuggageModal(${x.idx})">✏️ 編輯／加相</button>
+            <button class="mini-btn" onclick="cycleItemVis(${x.idx})">👁️ 權限</button>
+          </div>
+          <div style="display:flex;gap:4px">
+            <button class="swap-btn" onclick="flyLuggageToShop(${x.idx})">🛍️ 轉購物</button>
+            ${canDelLuggage?`<button class="del" onclick="delLocalList(${x.idx})">🗑️</button>`:""}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+  box.innerHTML=personBar+coreBox+listHtml;
+}
+
+function cycleItemVis(rowIdx){
+  const item=db.list.find(x=>x.idx===rowIdx);
+  if(!item)return;
+  const cur=normalizeVis(item.vis);
+  const next=VIS_OPTIONS[(VIS_OPTIONS.indexOf(cur)+1)%VIS_OPTIONS.length];
+  item.vis=next;saveLocalCache();render();
+  showToast(`👁️ ${item.item} → ${visLabel(next)}`);
+}
+
+function addCoreBundleToLuggage(coreId){
+  const c=db.coreLuggage.find(x=>x.id===coreId);
+  if(!c)return;
+  const owner=normalizeLuggageOwner(c.who, c.who);
+  let addedCount=0;
+  if(!db.list.some(x=>x.type==="行李" && normalizeLuggageOwner(x.who,x.who)===owner && x.item===c.item)){
+    db.list.unshift({idx:Date.now()+Math.floor(Math.random()*100),uid:makeClientUid("lug"),type:"行李",who:owner,item:c.item,note:c.note||"必帶基本行李",price:"",consumable:false,done:false,thumb:"",vis:"ALL",_pendingSync:true});
+    addedCount++;
+  }
+  (c.subs||[]).forEach((s,i)=>{
+    const subTitle=`${s.name}（${s.qty}）`;
+    if(!db.list.some(x=>x.type==="行李" && normalizeLuggageOwner(x.who,x.who)===owner && x.item===subTitle)){
+      db.list.unshift({idx:Date.now()+100+i,uid:makeClientUid("lug"),type:"行李",who:owner,item:subTitle,note:`跟隨「${c.item}」配件`,price:"",consumable:false,done:false,thumb:"",vis:"ALL",_pendingSync:true});
+      addedCount++;
+    }
+  });
+  if(addedCount===0)return showToast(`ℹ️ [${owner}] ${c.item} 已經喺下面清單`);
+  saveLocalCache();render();
+  scheduleAutoPush();
+  showToast(`✅ 已補入 ${addedCount} 件至 ${owner} 行李`);
+}
+
+function addSingleSubToLuggage(coreId, subId){
+  const c=db.coreLuggage.find(x=>x.id===coreId);
+  const s=(c?.subs||[]).find(z=>z.id===subId);
+  if(!c||!s)return;
+  const owner=normalizeLuggageOwner(c.who, c.who);
+  const subTitle=`${s.name}（${s.qty}）`;
+  if(db.list.some(x=>x.type==="行李" && normalizeLuggageOwner(x.who,x.who)===owner && x.item===subTitle))return showToast(`ℹ️ ${subTitle} 已經喺清單`);
+  db.list.unshift({idx:Date.now(),uid:makeClientUid("lug"),type:"行李",who:owner,item:subTitle,note:`跟隨「${c.item}」配件`,price:"",consumable:false,done:false,thumb:"",vis:"ALL",_pendingSync:true});
+  saveLocalCache();render();scheduleAutoPush();showToast(`✅ 已補入 ${subTitle}`);
+}
+
+function openAddCoreSub(coreId){
+  const c=db.coreLuggage.find(x=>x.id===coreId);
+  if(!c)return;
+  const m=document.getElementById("modal"), mc=document.getElementById("mContent");
+  mc.innerHTML=`<h3>＋ 新增「${c.item}」配件</h3><div class="fld"><label>配件名稱</label><input id="subName" placeholder="例如：相機電池 / 鏡頭 / SD卡"></div><div class="fld"><label>數量</label><input id="subQty" value="1 件"></div><div class="m-btns"><button onclick="closeM()">取消</button><button class="btn" style="background:var(--p)" onclick="saveCoreSub('${coreId}')">加入配件</button></div>`;
+  m.classList.add("open");
+}
+
+function saveCoreSub(coreId){
+  const c=db.coreLuggage.find(x=>x.id===coreId);
+  if(!c)return;
+  const name=document.getElementById("subName").value.trim();
+  const qty=document.getElementById("subQty").value.trim()||"1 件";
+  if(!name)return alert("請填配件名稱");
+  if(!Array.isArray(c.subs))c.subs=[];
+  c.subs.push({id:"sub-"+Date.now(),name,qty});
+  saveLocalCache();closeM();render();showToast(`✅ 已加入配件：${name}`);
+}
+
+function delCoreSub(coreId, subId){
+  const c=db.coreLuggage.find(x=>x.id===coreId);
+  if(!c)return;
+  c.subs=(c.subs||[]).filter(s=>s.id!==subId);
+  saveLocalCache();render();
+}
+
+function openEditCoreLuggage(){
+  const m=document.getElementById("modal"), mc=document.getElementById("mContent");
+  const rowsHtml=db.coreLuggage.map((c,i)=>`<div style="border:1px solid #e2e8f0;border-radius:8px;padding:8px;margin-bottom:8px;background:#f8fafc"><div class="fld" style="margin-bottom:6px"><label>行李歸屬</label><select id="cWho_${i}">${LUGGAGE_OWNERS.map(o=>`<option value="${o}" ${c.who===o?"selected":""}>${o}</option>`).join("")}</select></div><div class="fld" style="margin-bottom:6px"><label>必帶基本主項目名稱</label><input id="cItem_${i}" value="${(c.item||"").replace(/"/g,"&quot;")}"></div><div class="fld" style="margin-bottom:0"><label>備註</label><input id="cNote_${i}" value="${(c.note||"").replace(/"/g,"&quot;")}"></div></div>`).join("");
+  mc.innerHTML=`<h3>✏️ 編輯必帶基本行李底線</h3><div id="coreEditList">${rowsHtml}</div><button class="mini-btn" style="margin-bottom:10px" onclick="appendCoreRowInModal()">＋ 加一條基本主項目</button><div class="m-btns"><button onclick="closeM()">取消</button><button class="btn" style="background:var(--p)" onclick="saveCoreLuggage()">儲存底線</button></div>`;
+  m.classList.add("open");
+}
+
+function appendCoreRowInModal(){
+  const wrap=document.getElementById("coreEditList");
+  const i=wrap.children.length;
+  const div=document.createElement("div");
+  div.style.cssText="border:1px solid #e2e8f0;border-radius:8px;padding:8px;margin-bottom:8px;background:#f8fafc";
+  div.innerHTML=`<div class="fld" style="margin-bottom:6px"><label>行李歸屬</label><select id="cWho_${i}">${LUGGAGE_OWNERS.map(o=>`<option value="${o}">${o}</option>`).join("")}</select></div><div class="fld" style="margin-bottom:6px"><label>必帶基本主項目名稱</label><input id="cItem_${i}"></div><div class="fld" style="margin-bottom:0"><label>備註</label><input id="cNote_${i}"></div>`;
+  wrap.appendChild(div);
+}
+
+function saveCoreLuggage(){
+  const wrap=document.getElementById("coreEditList");
+  const nextCore=[];
+  for(let i=0;i<wrap.children.length;i++){
+    const itemVal=(document.getElementById(`cItem_${i}`)?.value||"").trim();
+    if(itemVal){
+      const old=db.coreLuggage[i];
+      nextCore.push({id:old?old.id:`core-${Date.now()}-${i}`,who:normalizeLuggageOwner(document.getElementById(`cWho_${i}`)?.value||"共用","共用"),item:itemVal,note:(document.getElementById(`cNote_${i}`)?.value||"").trim(),subs:old && Array.isArray(old.subs)?old.subs:[]});
+    }
+  }
+  db.coreLuggage=nextCore.length?nextCore:[...CORE_LUGGAGE];
+  db.list=ensureCoreLuggage(db.list, db.coreLuggage);
+  saveLocalCache();closeM();render();
+}
+
+function hardResetLuggage(){
+  if(!confirm("確定要執行行李 Hard Reset 嗎？所有行李剔選會重設，並保留基本底線。"))return;
+  const nonLuggage=db.list.filter(x=>x.type!=="行李").map(x=>({...x,done:false}));
+  const resetDefaults=DEF_LIST.filter(x=>x.type==="行李").map((x,idx)=>({...x,idx:200+idx,uid:`def_lug_${idx}`,done:false}));
+  db.list=ensureCoreLuggage([...resetDefaults,...nonLuggage], db.coreLuggage);
+  saveLocalCache();render();showToast("♻️ 已重設行李勾選狀態");
+}
+
+function delLocalList(rowIdx){
+  db.list=db.list.filter(x=>x.idx!==rowIdx && x.fromSourceIdx!==rowIdx);
+  if(rowIdx<100000)db.pendingDeletes.push({act:"delList",rowIdx});
+  saveLocalCache();render();
+  scheduleAutoPush();
+  showToast("🗑️ 已刪除項目，同步雲端中");
+}
+
+function render(){
+  const tabs=document.getElementById("dateTabs"), box=document.getElementById("mainBox");
+  const zeldaReadOnly=(sec==="itin" && isZeldaReadOnlyItin());
+  if(zeldaReadOnly)poolOpen=false;
+  box.classList.toggle("split-mode", sec==="itin" && poolOpen && !zeldaReadOnly);
+  updateFinanceBadge();
+  updateGapBadge();
+
+  if(sec==="itin"||(sec==="photo" && photoViewMode!=="byPerson")){
+    let src=sec==="itin"?db.itin:db.photo;
+    let dates=["全部",...new Set([...TRIP_DAYS,...src.map(x=>x.d).filter(Boolean)])];
+    if(!dates.includes(selDate))selDate="全部";
+    tabs.style.display="flex";
+    tabs.innerHTML=dates.map(d=>`<div class="tab ${d===selDate?'active':''}" onclick="selDate='${d}';render()">${d}</div>`).join("");
+  }else{
+    tabs.style.display="none";
+  }
+
+  if(sec==="itin"){
+    const targetLabel=(selDate==="全部")?TRIP_DAYS[0].split(" ")[0]:selDate.split(" ")[0];
+    let arr=selDate==="全部"?db.itin:db.itin.filter(x=>x.d===selDate);
+    let leftHtml="";
+
+    if(zeldaReadOnly){
+      leftHtml+=`<div class="col-head" style="background:#fef3c7;color:#92400e"><span>🔒 Zelda 唯讀行程表（${selDate==="全部"?"全部日子":selDate}）</span><span>只可瀏覽</span></div>`;
+    }else if(poolOpen){
+      leftHtml+=`<div class="col-head"><span>📅 ${selDate==="全部"?"全部行程":selDate}</span><span>可攝入或拉序</span></div>`;
+    }else{
+      leftHtml+=`<div class="col-head"><span>📅 ${selDate==="全部"?"全部行程":selDate}</span><span>改完自動同步 Google Sheet</span></div>`;
+    }
+
+    if(!arr.length){
+      if(!zeldaReadOnly)leftHtml+=`<div class="drop-slot active-target" data-pos="0" ondragover="onSlotOver(event,this)" ondragleave="onSlotLeave(this)" ondrop="onSlotDrop(event,0)">＋ 放低／攝入此日</div>`;
+      else leftHtml+=`<div style="text-align:center;padding:20px;color:#64748b">此日暫無行程</div>`;
+    }else{
+      if(!zeldaReadOnly)leftHtml+=`<div class="drop-slot ${poolOpen?'active-target':''}" data-pos="0" ondragover="onSlotOver(event,this)" ondragleave="onSlotLeave(this)" ondrop="onSlotDrop(event,0)">＋ 放低／攝入最頂</div>`;
+      const canDelItin=!zeldaReadOnly && canDo("lockDelItin");
+      arr.forEach((x,i)=>{
+        const isOpen=Boolean(openRows["itin_"+x.idx]);
+        const showDetail=!compactMode && isOpen;
+        const vouchers=Array.isArray(x.vouchers)?x.vouchers:[];
+        const cleanDrive=normalizeExternalUrl(x.driveUrl||"");
+        const cardEmoji=resolveItinCardEmoji(x);
+        const priceBadge=x.price?`<span class="price-chip">${x.price}</span>`:"";
+        const voucherBadge=vouchers.length?`<span class="voucher-chip">📎 ${vouchers.length}張憑證</span>`:"";
+        const driveBadge=cleanDrive?`<a class="drive-chip" href="${cleanDrive}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🔗 Drive原圖</a>`:"";
+        const syncBadge=x._pendingSync?`<span class="pending-sync-chip" title="正在自動上傳至 Google Sheet">⏳ 上傳中</span>`:"";
+        const gripHtml=zeldaReadOnly?"":`<span class="itin-grip" draggable="true" title="拖拉調轉次序"
+          ondragstart="onItinDragStart(event,${x.idx})"
+          ondragend="onItinDragEnd(${x.idx})"
+          ontouchstart="onItinTouchStart(event,${x.idx})">⠿ 拉序</span>`;
+
+        const hasMediaStrip=vouchers.length>0 || Boolean(cleanDrive);
+        const vouchersStripHtml=hasMediaStrip?`<div class="voucher-strip">${vouchers.map((v,vi)=>`<img class="voucher-thumb" src="${v}" onclick="event.stopPropagation();openImageViewer('${v}','${(x.title||'憑證').replace(/'/g,"'")} #${vi+1}','${cleanDrive.replace(/'/g,"'")}')">`).join("")}${cleanDrive?`<a class="drive-tile-btn" href="${cleanDrive}" target="_blank" rel="noopener" onclick="event.stopPropagation()"><span>📂</span><span>Drive 原圖</span></a>`:""}</div>`:"";
+
+        const actionButtonsHtml=zeldaReadOnly
+          ?`<div style="display:flex;gap:4px;flex-wrap:wrap"><a class="map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((x.title||'')+' 日本')}" target="_blank">📍 地圖</a>${cleanDrive?`<a class="send-btn" href="${cleanDrive}" target="_blank" rel="noopener">🔍 Drive 原圖</a>`:""}</div>`
+          :`<div style="display:flex;gap:4px;flex-wrap:wrap">
+              <button class="send-btn" onclick="openEditItinModal(${x.idx})">✏️ 編輯／圖案</button>
+              <a class="map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((x.title||'')+' 日本')}" target="_blank">📍 地圖</a>
+              ${cleanDrive?`<a class="send-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7" href="${cleanDrive}" target="_blank" rel="noopener">🔍 Drive 原圖</a>`:""}
+            </div>
+            <div style="display:flex;gap:4px">
+              <button class="swap-btn" onclick="swapItinBackToPool(${x.idx})">⇄ 後備</button>
+              ${canDelItin?`<button class="del" onclick="delItem('delItin',${x.idx},'${(x.title||'').replace(/'/g,"'")}')">🗑️</button>`:""}
+            </div>`;
+
+        leftHtml+=`
+        <div class="card ${x.cat} ${compactMode?'compact':''} ${showDetail?'detailed-open':''}" id="itinCard_${x.idx}">
+          <div class="c-top">
+            <span class="time" data-locked-time="${x.lockedTime?x.t:''}" style="cursor:pointer" onclick="toggleRowOpen('itin_${x.idx}')">${x.lockedTime?"🔒 ":""}${selDate==="全部"?(x.d||"")+" · ":""}${x.t}</span>
+            <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">
+              ${syncBadge}
+              ${driveBadge}
+              ${voucherBadge}
+              ${priceBadge}
+              <span class="badge" style="cursor:pointer" onclick="toggleRowOpen('itin_${x.idx}')">${x.cat} · ${isOpen?"▾":"▸"}</span>
+              ${gripHtml}
+            </div>
+          </div>
+          <div class="title-row" onclick="${compactMode?`toggleCompact()`:`toggleRowOpen('itin_${x.idx}')`}">
+            <div class="title">${compactMode?`${x.lockedTime?"🔒 ":""}${x.t} · ${x.title}${vouchers.length?` 📎${vouchers.length}`:""}${cleanDrive?" 🔗":""}${x.price?` (${x.price})`:""}`:x.title}</div>
+            ${cardEmoji?`<span class="card-emoji">${cardEmoji}</span>`:""}
+          </div>
+          ${showDetail?`<div class="note">${x.note||""}</div>${vouchersStripHtml}<div class="acts">${actionButtonsHtml}</div>`:""}
+        </div>`;
+        if(!zeldaReadOnly)leftHtml+=`<div class="drop-slot ${poolOpen?'active-target':''}" data-pos="${i+1}" ondragover="onSlotOver(event,this)" ondragleave="onSlotLeave(this)" ondrop="onSlotDrop(event,${i+1})">＋ 放低／攝入呢格</div>`;
+      });
+    }
+
+    if(!poolOpen || zeldaReadOnly){
+      box.innerHTML=leftHtml;
+    }else{
+      let poolHtml=`
+      <div class="pool-panel">
+        <div class="col-head" style="background:#fde68a;color:#92400e">
+          <span>🗂️ 後備詞 (${db.pool.length})</span>
+          <button class="send-btn" style="background:#fff;border-color:#f59e0b;color:#b45309" onclick="openAddPool()">＋ 加卡</button>
+        </div>
+        ${db.pool.length===0?'<div style="font-size:12px;color:#78350f;text-align:center;padding:16px">後備詞暫無卡片<br>按右上「＋ 加卡」新增</div>':''}
+        ${db.pool.map(p=>`
+          <div class="pool-card" id="poolCard_${p.id}">
+            <div class="c-top">
+              <span class="badge" style="background:#fef3c7;color:#92400e">${p.cat}</span>
+              <span class="drag-grip" draggable="true" ondragstart="onPoolDragStart(event,'${p.id}')" ondragend="onPoolDragEnd('${p.id}')" ontouchstart="onPoolTouchStart(event,'${p.id}')">⠿ 拖拉</span>
+            </div>
+            <div class="title" style="font-size:13px;margin-bottom:2px">${p.title}</div>
+            <div class="note" style="font-size:11px">${p.note||""}</div>
+            <div class="acts" style="margin-top:5px">
+              <button class="send-btn" onclick="insertPoolItemAt('${p.id}', 999)">⬅️ 入 ${targetLabel}</button>
+              <button class="del" onclick="delPool('${p.id}')">✕</button>
+            </div>
+          </div>
+        `).join("")}
+      </div>`;
+      box.innerHTML=`<div>${leftHtml}</div>${poolHtml}`;
+    }
+  }else if(sec==="gift_shop"){
+    renderGiftShop(box);
+  }else if(sec==="行李"){
+    renderLuggage(box);
+  }else if(sec==="photo"){
+    renderPhotoSection(box);
+  }else if(sec==="tools"){
+    renderTools(box);
+  }
+}
+
+function cyclePhotoVis(rowIdx){
+  const ph=db.photo.find(x=>x.idx===rowIdx);
+  if(!ph)return;
+  const cur=normalizeVis(ph.vis);
+  const next=VIS_OPTIONS[(VIS_OPTIONS.indexOf(cur)+1)%VIS_OPTIONS.length];
+  ph.vis=next;saveLocalCache();render();
+  showToast(`👁️ 相片權限 → ${visLabel(next)}`);
+}
+
+function onPoolDragStart(e,id){
+  if(isZeldaReadOnlyItin())return;
+  dragPayload={kind:"pool",id};
+  document.getElementById("poolCard_"+id)?.classList.add("dragging");
+  document.querySelectorAll(".drop-slot").forEach(s=>s.classList.add("active-target"));
+  if(e.dataTransfer)e.dataTransfer.setData("text/plain","pool:"+id);
+}
+function onPoolDragEnd(id){
+  document.getElementById("poolCard_"+id)?.classList.remove("dragging");
+  document.querySelectorAll(".drop-slot").forEach(s=>s.classList.remove("active-target","hover-over"));
+  dragPayload=null;
+}
+function onItinDragStart(e,itinIdx){
+  if(isZeldaReadOnlyItin())return;
+  dragPayload={kind:"itin",id:itinIdx};
+  document.getElementById("itinCard_"+itinIdx)?.classList.add("dragging");
+  document.querySelectorAll(".drop-slot").forEach(s=>s.classList.add("active-target"));
+  if(e.dataTransfer)e.dataTransfer.setData("text/plain","itin:"+itinIdx);
+}
+function onItinDragEnd(itinIdx){
+  document.getElementById("itinCard_"+itinIdx)?.classList.remove("dragging");
+  document.querySelectorAll(".drop-slot").forEach(s=>s.classList.remove("active-target","hover-over"));
+  dragPayload=null;
+}
+function onSlotOver(e,el){if(isZeldaReadOnlyItin())return;e.preventDefault();el.classList.add("hover-over");}
+function onSlotLeave(el){el.classList.remove("hover-over");}
+function onSlotDrop(e,pos){
+  if(isZeldaReadOnlyItin())return;
+  e.preventDefault();
+  let payload=dragPayload;
+  if(!payload && e.dataTransfer){
+    const raw=e.dataTransfer.getData("text/plain")||"";
+    if(raw.startsWith("pool:"))payload={kind:"pool",id:raw.slice(5)};
+    else if(raw.startsWith("itin:"))payload={kind:"itin",id:Number(raw.slice(5))};
+  }
+  if(!payload)return;
+  if(payload.kind==="pool")insertPoolItemAt(payload.id, pos);
+  else if(payload.kind==="itin")reorderItinAt(payload.id, pos);
+  dragPayload=null;
+}
+function startTouchDragGeneric(e, kind, id, cardEl, ghostLabel){
+  if(isZeldaReadOnlyItin())return;
+  e.preventDefault();e.stopPropagation();
+  const touch=e.touches[0];
+  dragPayload={kind,id};
+  cardEl?.classList.add("dragging");
+  document.querySelectorAll(".drop-slot").forEach(s=>s.classList.add("active-target"));
+  const ghost=document.createElement("div");
+  ghost.className="touch-ghost";ghost.innerText=ghostLabel||"移動卡片";
+  ghost.style.left=(touch.clientX-60)+"px";ghost.style.top=(touch.clientY-20)+"px";
+  document.body.appendChild(ghost);
+  function onMove(ev){
+    const t=ev.touches[0];ev.preventDefault();
+    ghost.style.left=(t.clientX-60)+"px";ghost.style.top=(t.clientY-20)+"px";
+    document.querySelectorAll(".drop-slot").forEach(s=>s.classList.remove("hover-over"));
+    document.elementFromPoint(t.clientX,t.clientY)?.closest(".drop-slot")?.classList.add("hover-over");
+  }
+  function onEnd(ev){
+    document.removeEventListener("touchmove",onMove);document.removeEventListener("touchend",onEnd);
+    const t=ev.changedTouches[0];
+    const slot=document.elementFromPoint(t.clientX,t.clientY)?.closest(".drop-slot");
+    ghost.remove();cardEl?.classList.remove("dragging");
+    document.querySelectorAll(".drop-slot").forEach(s=>s.classList.remove("active-target","hover-over"));
+    if(slot){
+      const pos=parseInt(slot.getAttribute("data-pos"),10);
+      if(kind==="pool")insertPoolItemAt(id,pos);
+      else if(kind==="itin")reorderItinAt(id,pos);
+    }
+    dragPayload=null;
+  }
+  document.addEventListener("touchmove",onMove,{passive:false});
+  document.addEventListener("touchend",onEnd);
+}
+function onPoolTouchStart(e,id){const item=db.pool.find(p=>p.id===id);startTouchDragGeneric(e,"pool",id,document.getElementById("poolCard_"+id),item?.title||"攝入行程");}
+function onItinTouchStart(e,itinIdx){const item=db.itin.find(x=>x.idx===itinIdx);startTouchDragGeneric(e,"itin",itinIdx,document.getElementById("itinCard_"+itinIdx),item?.title||"調整次序");}
+function delPool(id){db.pool=db.pool.filter(p=>p.id!==id);saveLocalCache();syncPoolBtn();render();}
+
+function openAddPool(){
+  if(isZeldaReadOnlyItin())return showToast("🔒 Zelda 視角唯讀");
+  const m=document.getElementById("modal"), mc=document.getElementById("mContent");
+  mc.innerHTML=`<h3>新增後備詞卡片</h3><div class="fld"><label>地點／活動名稱</label><input id="pTitle"></div><div class="fld"><label>分類</label><select id="pCat"><option>景點</option><option>餐飲</option><option>購物</option><option>交通</option></select></div><div class="fld"><label>建議時間</label><input id="pTime" value="15:00"></div><div class="fld"><label>預算／金額</label><input id="pPrice"></div><div class="fld"><label>備註</label><textarea id="pNote" rows="2"></textarea></div><div class="m-btns"><button onclick="closeM()">取消</button><button class="btn" style="background:var(--p)" onclick="savePool()">加入後備詞</button></div>`;
+  m.classList.add("open");
+}
+
+function savePool(){
+  const title=document.getElementById("pTitle").value.trim();
+  if(!title)return alert("請填名稱");
+  db.pool.unshift({id:"p"+Date.now(),title,cat:document.getElementById("pCat").value,time:document.getElementById("pTime").value.trim()||"15:00",price:document.getElementById("pPrice").value.trim(),note:document.getElementById("pNote").value.trim()});
+  saveLocalCache();syncPoolBtn();closeM();render();
+}
+
+function xDone(rowIdx,checked){
+  const item=db.list.find(z=>z.idx===rowIdx);
+  if(item){
+    const snap=makeListFingerprint(item);
+    item.done=checked;
+    markListPending(item, snap);
+  }
+  saveLocalCache();render();
+}
+
+function renderTools(box){
+  if(!WEATHER_FORECAST[wxDay])wxDay=TRIP_DAYS[0];
+  const w=WEATHER_FORECAST[wxDay];
+  const meta=getCurrencyMeta(fxCcy);
+  const entry=ensureCurrencyEntry(fxCcy);
+  const numAmt=parseFloat(fxInput)||0;
+  const hkdResult=numAmt*(Number(entry?.rate)||0);
+
+  box.innerHTML=`
+    <div class="tool-quad-grid">
+      <div class="tool-quad-card" onclick="openCalcModal()">
+        <div>
+          <div class="tool-q-top"><span class="tool-q-icon">🧮</span><span class="badge">${meta.flag} ${meta.code}</span></div>
+          <div class="tool-q-title">貨幣轉換計數機</div>
+          <div class="tool-q-sub"><b>${Number(numAmt).toLocaleString()} ${meta.code}</b><br><span style="color:#047857;font-weight:800">≈ HK$${hkdResult.toLocaleString(undefined,{maximumFractionDigits:2})}</span></div>
+        </div>
+        <div class="tool-q-foot">撳開大計數機 ↗</div>
+      </div>
+
+      <div class="tool-quad-card" onclick="openWeatherModal()">
+        <div>
+          <div class="tool-q-top"><span class="tool-q-icon">${w.icon}</span><span class="badge">${wxDay.split(" ")[0]}</span></div>
+          <div class="tool-q-title">每日天氣報告</div>
+          <div class="tool-q-sub"><b>${w.high}°C / ${w.low}°C</b> · <span style="color:${w.snowy?'#b91c1c':'#15803d'};font-weight:800">${w.snowStatus}</span><br>${w.area}</div>
+        </div>
+        <div class="tool-q-foot">撳開睇詳情 ↗</div>
+      </div>
+
+      <div class="tool-quad-card" onclick="openFlightModal()">
+        <div>
+          <div class="tool-q-top"><span class="tool-q-icon">✈️</span><span class="badge">HX610/609</span></div>
+          <div class="tool-q-title">登機證 & 租車</div>
+          <div class="tool-q-sub"><b>HKG ↔ NRT</b><br>23/12 – 02/01<br>租車 26–30/12 4WD</div>
+        </div>
+        <div class="tool-q-foot">撳開睇詳情 ↗</div>
+      </div>
+
+      <div class="tool-quad-card" onclick="openEmergencyModal()">
+        <div>
+          <div class="tool-q-top"><span class="tool-q-icon">🚨</span><span class="badge">110/119/1868</span></div>
+          <div class="tool-q-title">緊急聯絡速查</div>
+          <div class="tool-q-sub">日本報警 110 / 救護 119<br>入境處 1868<br>酒店及租車救援</div>
+        </div>
+        <div class="tool-q-foot">撳開睇詳情 ↗</div>
+      </div>
+    </div>`;
+}
+
+function openCalcModal(){
+  activeToolModal="calc";
+  const meta=getCurrencyMeta(fxCcy);
+  const entry=ensureCurrencyEntry(fxCcy);
+  const numAmt=parseFloat(fxInput)||0;
+  const hkdResult=numAmt*(Number(entry?.rate)||0);
+  const fmtSrcNum=fxInput.endsWith(".")
+    ?Number(fxInput.slice(0,-1)).toLocaleString()+"."
+    :Number(numAmt).toLocaleString(undefined,{maximumFractionDigits:4});
+
+  const q=fxSearchQuery.trim().toLowerCase();
+  const filteredCurrencies=getAllCurrencies().filter(c=>{
+    if(!q)return true;
+    return c.code.toLowerCase().includes(q) || c.name.toLowerCase().includes(q);
+  });
+  const canSearchNewCode=(q.length===3 && /^[a-z]{3}$/.test(q) && !filteredCurrencies.some(c=>c.code.toLowerCase()===q));
+
+  const pickerHtml=!fxPickerOpen?"":`
+    <div class="fx-picker-panel">
+      <input class="fx-search-inp" placeholder="搜尋貨幣代碼或名稱（例如 KRW、韓、TWD、USD）" value="${fxSearchQuery.replace(/"/g,"&quot;")}" oninput="fxSearchQuery=this.value;openCalcModal()">
+      ${canSearchNewCode?`<button class="send-btn" style="width:100%;padding:7px;margin-bottom:6px" onclick="searchAndAddOnlineCurrency('${q}')">🌐 線上搜尋並新增「${q.toUpperCase()}」匯率</button>`:""}
+      <div class="fx-ccy-list">
+        ${filteredCurrencies.map(c=>{
+          const rVal=(db.fxRates[c.code]?.rate ?? c.defaultRate);
+          return `<button class="fx-ccy-row ${c.code===fxCcy?'active':''}" onclick="fxCcy='${c.code}';fxPickerOpen=false;fxSearchQuery='';openCalcModal()">
+            <span>${c.flag} <b>${c.code}</b> · ${c.name}</span>
+            <span style="color:#0369a1">${rVal}</span>
+          </button>`;
+        }).join("")}
+      </div>
+    </div>`;
+
+  const m=document.getElementById("modal"), mc=document.getElementById("mContent");
+  mc.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h3 style="margin:0">🧮 貨幣轉換計數機</h3>
+      <button class="mini-btn" onclick="refreshLiveFxRates(false)">🔄 更新匯率</button>
+    </div>
+    <button class="fx-picker-btn" onclick="fxPickerOpen=!fxPickerOpen;openCalcModal()">
+      <span>${meta.flag} ${meta.code} · ${meta.name}</span>
+      <span>${fxPickerOpen?"▲ 收起選單":"▼ 揀／搜尋貨幣"}</span>
+    </button>
+    ${pickerHtml}
+    <div class="fx-screen">
+      <div class="fx-rate-line">
+        <span>${entry?.source||"快取匯率"} · 1 ${fxCcy} =</span>
+        <span>HK$ <input class="fx-rate-input" type="number" step="0.0001" value="${entry?.rate||1}" onchange="fxUpdateRateInModal(this.value)"></span>
+      </div>
+      <div class="fx-src-val">${fmtSrcNum} <span style="font-size:13px;color:#cbd5e1">${fxCcy}</span></div>
+      <div class="fx-hkd-val">≈ HK$ ${hkdResult.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}</div>
+    </div>
+    <div class="fx-keypad">
+      <button class="fx-key" onclick="fxPressKeyInModal('7')">7</button>
+      <button class="fx-key" onclick="fxPressKeyInModal('8')">8</button>
+      <button class="fx-key" onclick="fxPressKeyInModal('9')">9</button>
+      <button class="fx-key" onclick="fxPressKeyInModal('4')">4</button>
+      <button class="fx-key" onclick="fxPressKeyInModal('5')">5</button>
+      <button class="fx-key" onclick="fxPressKeyInModal('6')">6</button>
+      <button class="fx-key" onclick="fxPressKeyInModal('1')">1</button>
+      <button class="fx-key" onclick="fxPressKeyInModal('2')">2</button>
+      <button class="fx-key" onclick="fxPressKeyInModal('3')">3</button>
+      <button class="fx-key fn" onclick="fxPressKeyInModal('.')">.</button>
+      <button class="fx-key" onclick="fxPressKeyInModal('0')">0</button>
+      <button class="fx-key fn" onclick="fxPressKeyInModal('BK')">⌫</button>
+      <button class="fx-key clr" style="grid-column:span 3" onclick="fxPressKeyInModal('C')">C 歸零</button>
+    </div>
+    <div class="m-btns"><button onclick="closeM()">完成</button></div>`;
+  m.classList.add("open");
+}
+
+function fxPressKeyInModal(k){
+  if(k==="C")fxInput="0";
+  else if(k==="BK")fxInput=fxInput.length>1?fxInput.slice(0,-1):"0";
+  else if(k==="."){if(!fxInput.includes("."))fxInput=(fxInput||"0")+".";}
+  else{if(fxInput==="0")fxInput=k;else if(fxInput.length<12)fxInput+=k;}
+  openCalcModal();
+  if(sec==="tools")render();
+}
+
+function fxUpdateRateInModal(val){
+  const num=parseFloat(val);
+  if(!isNaN(num) && num>0){
+    db.fxRates[fxCcy]={...(db.fxRates[fxCcy]||{}),rate:num,source:"自訂／已儲存匯率"};
+    saveLocalCache();
+    openCalcModal();
+    if(sec==="tools")render();
+  }
+}
+
+function openWeatherModal(){
+  activeToolModal="weather";
+  if(!WEATHER_FORECAST[wxDay])wxDay=TRIP_DAYS[0];
+  const w=WEATHER_FORECAST[wxDay];
+  const dayChipsHtml=TRIP_DAYS.map(d=>{
+    const dw=WEATHER_FORECAST[d]||{icon:"☀️"};
+    return `<button class="wx-day-chip ${d===wxDay?'active':''}" onclick="wxDay='${d}';openWeatherModal();if(sec==='tools')render()">${dw.icon} ${d.split(" ")[0]}</button>`;
+  }).join("");
+  const m=document.getElementById("modal"), mc=document.getElementById("mContent");
+  mc.innerHTML=`
+    <h3>🌤️ 每日天氣報告詳情</h3>
+    <div class="wx-day-strip">${dayChipsHtml}</div>
+    <div class="wx-hero ${w.snowy?'snowy':''}">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:#0369a1">${wxDay} · ${w.area}</div>
+        <div style="font-size:15px;font-weight:900;margin-top:2px">${w.summary}</div>
+        <div class="wx-temps">
+          <span class="wx-temp-pill" style="color:#dc2626">🔺 最高 ${w.high}°C</span>
+          <span class="wx-temp-pill" style="color:#0284c7">🔻 最低 ${w.low}°C</span>
+        </div>
+      </div>
+      <div class="wx-emoji-big">${w.icon}</div>
+    </div>
+    <div class="wx-alert ${w.snowy?'snow':'clear'}">
+      ${w.snowy?`❄️ 風雪提示：${w.snowStatus}（留意雪地能見度、纜車及行車安全）`:`☀️ 風雪提示：${w.snowStatus}（戶外活動與交通大致暢順）`}
+    </div>
+    <div style="font-size:12.5px;color:#334155;line-height:1.55"><b>🧥 穿著建議：</b>${w.wear}</div>
+    <div class="m-btns"><button onclick="closeM()">關閉</button></div>`;
+  m.classList.add("open");
+}
+
+function openFinanceModal(){
+  const {totalHkd,entries,breakdown}=computeBudgetSummary();
+  const catColors={"住宿":"#7c3aed","航班":"#dc2626","交通":"#d97706","餐飲":"#059669","景點":"#0284c7","手信":"#ec4899","購物":"#f59e0b","其他":"#64748b"};
+  const filterCats=["ALL",...breakdown.map(b=>b.cat)];
+  if(!filterCats.includes(finFilterCat))finFilterCat="ALL";
+  const filteredEntries=finFilterCat==="ALL"?entries:entries.filter(e=>e.cat===finFilterCat);
+  const barsHtml=breakdown.length===0?`<div style="font-size:12px;color:#64748b;padding:8px 0">暫時未有任何項目填寫金額。</div>`:breakdown.map(b=>`<div class="fin-bar-row"><div class="fin-bar-hd"><span>${b.cat} <span style="color:#64748b;font-weight:600">(${b.pct.toFixed(1)}%)</span></span><span>HK$${Math.round(b.hkd).toLocaleString()}</span></div><div class="fin-track"><div class="fin-fill" style="width:${Math.max(4,Math.round(b.pct))}%;background:${catColors[b.cat]||"#0284c7"}"></div></div></div>`).join("");
+  const detailRowsHtml=filteredEntries.length===0?`<div style="font-size:12px;color:#64748b;padding:10px;text-align:center">此分類暫無已填金額項目</div>`:filteredEntries.map(e=>`<div class="fin-item-row"><div style="flex:1;min-width:0"><div style="font-weight:700;color:#0f172a;word-break:break-word">${e.title} <span class="badge">${e.cat}</span></div><div style="font-size:11px;color:#64748b">${e.sub?e.sub+" · ":""}原價 ${e.origText}</div></div><div style="text-align:right;flex-shrink:0"><div style="font-weight:800;color:#047857">HK$${Math.round(e.hkd).toLocaleString()}</div>${(!isZeldaReadOnlyItin() || e.source!=='itin')?`<button class="mini-btn" style="margin-top:2px" onclick="${e.source==='itin'?`editItinPrice(${e.idx});openFinanceModal()`:`editListPrice(${e.idx});openFinanceModal()`}">改金額</button>`:""}</div></div>`).join("");
+  const m=document.getElementById("modal"), mc=document.getElementById("mContent");
+  mc.innerHTML=`<h3>💰 旅程財政總支出與分佈</h3><div class="fin-hero"><div style="font-size:11px;opacity:.85">全行程已記錄開支總計（折合港幣）</div><div style="font-size:26px;font-weight:900;margin:4px 0">HK$ ${Math.round(totalHkd).toLocaleString()}</div><div style="font-size:11px;opacity:.85">涵蓋 ${entries.length} 項已標價項目</div></div><div style="font-size:12px;font-weight:800;color:#1e3a8a;margin-bottom:6px">📊 支出分類分佈</div><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-bottom:10px">${barsHtml}</div><div style="font-size:12px;font-weight:800;color:#1e3a8a;margin-bottom:6px">🧾 逐項支出明細</div><div class="wx-day-strip" style="margin-bottom:6px">${filterCats.map(c=>`<button class="wx-day-chip ${finFilterCat===c?'active':''}" onclick="finFilterCat='${c}';openFinanceModal()">${c==="ALL"?"全部明細":c}</button>`).join("")}</div><div style="border:1px solid #e2e8f0;border-radius:10px;max-height:240px;overflow-y:auto">${detailRowsHtml}</div><div class="m-btns"><button onclick="closeM()">關閉</button></div>`;
+  m.classList.add("open");
+}
+
+function openFlightModal(){
+  activeToolModal="flight";
+  const m=document.getElementById("modal"), mc=document.getElementById("mContent");
+  mc.innerHTML=`<h3>✈️ 登機證 & 租車速查</h3><div class="bp-card" style="margin-bottom:8px"><div style="font-size:11px;opacity:.8">HK AIRLINES · BOARDING PASS</div><div class="bp-route"><span>HKG</span><span>✈️</span><span>NRT</span></div><div style="font-size:12px">去程 23/12 HX610 (14:15 出發) · 回程 02/01 HX609 (15:25 成田 → 19:45 抵港)</div><div class="bp-meta"><span>乘客：Raymond / Jennifer / Zelda</span><span>租車：26/12–30/12 4WD</span></div></div><div class="m-btns"><button onclick="closeM()">關閉</button></div>`;
+  m.classList.add("open");
+}
+
+function openEmergencyModal(){
+  activeToolModal="emergency";
+  const m=document.getElementById("modal"), mc=document.getElementById("mContent");
+  mc.innerHTML=`<h3>🚨 緊急聯絡速查卡</h3><div class="emer-card"><div style="font-size:12.5px;line-height:1.65">日本報警：<b>110</b> ｜ 救護／火警：<b>119</b><br>香港入境處協助在港居民小組熱線：<b>(852) 1868</b><br>租車道路救援：請參閱取車合約緊急聯絡電話<br>酒店：Dormy Inn 淺草 ／ Dormy Inn 仙台 ANNEX ／ 富士屋旅館別館 ／ 草津溫泉 大東館</div></div><div class="m-btns"><button onclick="closeM()">關閉</button></div>`;
+  m.classList.add("open");
+}
+
+function delItem(act,idx,name){
+  if(act==="delItin" && isZeldaReadOnlyItin())return showToast("🔒 Zelda 視角唯讀");
+  if(confirm(`確定要刪除「${name}」嗎？`)){
+    if(act==="delItin"){db.itin=db.itin.filter(x=>x.idx!==idx);}
+    if(act==="delList"){db.list=db.list.filter(x=>x.idx!==idx && x.fromSourceIdx!==idx);}
+    if(act==="delPhoto"){db.photo=db.photo.filter(x=>x.idx!==idx);}
+    if(idx<100000)db.pendingDeletes.push({act,rowIdx:idx});
+    saveLocalCache();render();
+    scheduleAutoPush();
+  }
+}
+
+function openAdd(){
+  if(sec==="itin" && isZeldaReadOnlyItin())return showToast("🔒 Zelda 視角為唯讀，不可新增行程");
+  draftThumbData="";
+  draftItinVouchers=[];
+  const m=document.getElementById("modal"), mc=document.getElementById("mContent");
+  let dVal=getDefaultTripDay();
+  if(sec==="itin"){
+    mc.innerHTML=`<h3>新增行程、圖案 & 憑證</h3>
+      <div class="fld"><label>日期</label><select id="f1">${TRIP_DAYS.map(day=>`<option value="${day}" ${day===dVal?"selected":""}>${day}</option>`).join("")}</select></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="fld"><label>時間</label><input id="f2" placeholder="14:00"></div>
+        <div class="fld"><label>分類</label><select id="f4"><option>景點</option><option>餐飲</option><option>住宿</option><option>交通</option><option>航班</option><option>購物</option></select></div>
+      </div>
+      <div class="perm-row" style="background:#fef2f2;border-color:#fecaca;margin-bottom:8px">
+        <span>🔒 鎖定此時間（死線預約，禁止自動排程改動）</span>
+        <input type="checkbox" id="fLockTime" style="width:18px;height:18px">
+      </div>
+      <div class="fld"><label>地點/活動</label><input id="f3"></div>
+      <div class="fld">
+        <label>🎨 卡片右側大圖案（留空自動跟分類）</label>
+        ${buildEmojiPickerHtml("fEmoji", "")}
+      </div>
+      <div class="fld"><label>預算／金額</label><input id="fPrice" placeholder="例如：¥12,000"></div>
+      <div class="fld"><label>備註</label><textarea id="f5" rows="2"></textarea></div>
+      <div class="fld">
+        <label>🔗 Google Drive 原圖／資料夾連結（放大憑證時可一撳開 Full Size 原檔）</label>
+        <input id="fDriveUrl" placeholder="貼上 https://drive.google.com/... 原圖或憑證資料夾連結" oninput="renderItinVoucherEditPreview()">
+      </div>
+      <div class="fld">
+        <label>📎 附加高清憑證截圖（1400px 清晰壓縮，最多 4 張）</label>
+        <input type="file" id="eiVoucherInput" accept="image/*" multiple style="display:none" onchange="handleItinVoucherFiles(this.files)">
+        <button type="button" class="mini-btn" style="background:#dbeafe;border-color:#93c5fd;color:#1e3a8a;padding:7px 11px;font-size:12px" onclick="document.getElementById('eiVoucherInput').click()">📷 揀選截圖／影相上載</button>
+        <div id="itinVoucherPreviewWrap"></div>
+      </div>
+      <div class="m-btns"><button onclick="closeM()">取消</button><button class="btn" style="background:var(--p)" onclick="saveItin()">儲存並自動同步</button></div>`;
+    renderItinVoucherEditPreview();
+  }else if(sec==="gift_shop"){
+    const defaultWho=db.recipients[0]||"外母";
+    const defaultBag=normalizeLuggageOwner(defaultWho, defaultWho);
+    mc.innerHTML=`<h3>新增手信 / 購物</h3><div class="fld"><label>類別</label><select id="gsType"><option value="手信">🎁 手信（送禮）</option><option value="購物">🛍️ 購物 / 消耗品</option></select></div><div class="fld"><label>項目名稱</label><input id="gsItem"></div><div class="fld"><label>📷 影張相做卡片 Icon</label><input type="file" id="gsCamInput" accept="image/*" style="display:none" onchange="handleDraftIconFile(this.files[0])"><div class="cam-box"><img id="gsThumbPreview" class="cam-preview" style="display:none"><div style="flex:1;display:flex;gap:6px"><button type="button" class="mini-btn" style="background:#dbeafe;border-color:#93c5fd;color:#1e3a8a;padding:6px 10px;font-size:12px" onclick="document.getElementById('gsCamInput').click()">📷 影相／揀相</button><button type="button" class="mini-btn" onclick="clearDraftIcon()">清除相片</button></div></div></div><div class="fld"><label>買畀邊個</label><select id="gsWhoSel" onchange="handleWhoSelectChange('gsWhoSel','gsWhoCustom','gsBagOwner')">${buildRecipientOptionsHtml(defaultWho)}</select><input id="gsWhoCustom" style="display:none;margin-top:6px" placeholder="輸入新對象名稱"></div><div class="fld"><label>歸入邊個行李</label><select id="gsBagOwner">${buildLuggageOwnerOptionsHtml(defaultBag)}</select></div><div class="fld"><label>👁️ 畀邊個睇？</label><select id="gsVisSel">${buildVisOptionsHtml("ALL")}</select></div><div class="fld"><label>金額</label><input id="gsPrice" placeholder="例如：¥2,500"></div><div class="fld"><label>備註</label><input id="gsNote"></div><div class="fld"><label><input type="checkbox" id="gsCons"> 屬於消費／消耗品</label></div><div class="m-btns"><button onclick="closeM()">取消</button><button class="btn" style="background:var(--p)" onclick="saveGiftShop()">儲存</button></div>`;
+  }else if(sec==="行李"){
+    const defBag=LUGGAGE_OWNERS.includes(luggagePerson)?luggagePerson:"Raymond";
+    mc.innerHTML=`<h3>新增行李項目</h3>
+      <div class="fld"><label>行李歸屬</label><select id="fBagSel">${buildLuggageOwnerOptionsHtml(defBag)}</select></div>
+      <div class="fld"><label>👁️ 畀邊個睇？</label><select id="fVisSel">${buildVisOptionsHtml("ALL")}</select></div>
+      <div class="fld"><label>項目名稱</label><input id="f1"></div>
+      <div class="fld"><label>備註/數量</label><input id="f2"></div>
+      <div class="fld">
+        <label>📷 物品相片 Icon（選填）</label>
+        <input type="file" id="gsCamInput" accept="image/*" style="display:none" onchange="handleDraftIconFile(this.files[0])">
+        <div class="cam-box">
+          <img id="gsThumbPreview" class="cam-preview" style="display:none">
+          <div style="flex:1;display:flex;gap:6px">
+            <button type="button" class="mini-btn" style="background:#dbeafe;border-color:#93c5fd;color:#1e3a8a;padding:6px 10px;font-size:12px" onclick="document.getElementById('gsCamInput').click()">📷 影相／揀相</button>
+            <button type="button" class="mini-btn" onclick="clearDraftIcon()">清除相片</button>
+          </div>
+        </div>
+      </div>
+      <div class="m-btns"><button onclick="closeM()">取消</button><button class="btn" style="background:var(--p)" onclick="saveList()">儲存</button></div>`;
+  }else if(sec==="photo"){
+    const defWho=getDefaultPhotographer();
+    mc.innerHTML=`<h3>上傳精選相片</h3><div class="fld"><label>日子</label><select id="f1">${TRIP_DAYS.map(day=>`<option value="${day}" ${day===dVal?"selected":""}>${day}</option>`).join("")}</select></div><div class="fld"><label>拍攝者</label><select id="f2"><option value="👨 Raymond" ${defWho==="👨 Raymond"?"selected":""}>👨 Raymond</option><option value="👧 Zelda" ${defWho==="👧 Zelda"?"selected":""}>👧 Zelda</option><option value="👩 Jennifer" ${defWho==="👩 Jennifer"?"selected":""}>👩 Jennifer</option></select></div><div class="fld"><label>👁️ 畀邊個睇？</label><select id="fVisPh">${buildVisOptionsHtml("ALL")}</select></div><div class="fld"><label>地點/說明</label><input id="f3"></div><div class="fld"><label>選擇相片</label><input type="file" id="f4" accept="image/*"></div><div class="m-btns"><button onclick="closeM()">取消</button><button class="btn" id="pSaveBtn" style="background:var(--p)" onclick="savePhoto()">上傳</button></div>`;
+  }else if(sec==="tools"){
+    mc.innerHTML=`<h3>➕ 快速新增項目（計入 💰 總支出）</h3><div class="fld"><label>日期</label><select id="eDay">${TRIP_DAYS.map(day=>`<option value="${day}" ${day===dVal?"selected":""}>${day}</option>`).join("")}</select></div><div class="fld"><label>分類</label><select id="eCat"><option>餐飲</option><option>交通</option><option>景點</option><option>住宿</option><option>購物</option></select></div><div class="fld"><label>項目名稱</label><input id="eTitle"></div><div class="fld"><label>金額</label><input id="ePrice" placeholder="¥3500"></div><div class="fld"><label>備註</label><input id="eNote"></div><div class="m-btns"><button onclick="closeM()">取消</button><button class="btn" style="background:var(--p)" onclick="saveQuickExpenseToItin()">儲存</button></div>`;
+  }
+  m.classList.add("open");
+}
+
+function closeM(){draftThumbData="";draftItinVouchers=[];activeToolModal=null;fxPickerOpen=false;document.getElementById("modal").classList.remove("open");}
+
+function saveQuickExpenseToItin(){
+  if(isZeldaReadOnlyItin())return showToast("🔒 Zelda 視角唯讀");
+  const title=document.getElementById("eTitle").value.trim();
+  if(!title)return alert("請填項目名稱");
+  const newItem={idx:Date.now(),uid:makeClientUid("itin"),d:document.getElementById("eDay").value,t:"18:00",title,cat:document.getElementById("eCat").value,price:document.getElementById("ePrice").value.trim(),note:document.getElementById("eNote").value.trim(),emoji:"",lockedTime:false,driveUrl:"",vouchers:[],_pendingSync:true};
+  db.itin.push(newItem);
+  saveLocalCache();closeM();render();scheduleAutoPush();
+  showToast("⏳ 已加入，背景自動同步至 Google Sheet...");
+}
+
+function saveGiftShop(){
+  const item=document.getElementById("gsItem").value.trim();
+  if(!item)return alert("請填項目名稱");
+  const type=document.getElementById("gsType").value;
+  const who=resolveWhoFromModal("gsWhoSel","gsWhoCustom");
+  const luggageOwner=normalizeLuggageOwner(document.getElementById("gsBagOwner")?.value||who, who);
+  const vis=normalizeVis(document.getElementById("gsVisSel")?.value||"ALL");
+  const price=document.getElementById("gsPrice").value.trim();
+  const note=document.getElementById("gsNote").value.trim();
+  db.list.unshift({idx:Date.now(),uid:makeClientUid("gs"),type,item,who,luggageOwner,price,note:`[${who} -> ${luggageOwner}] ${note} ${price}`.trim(),consumable:document.getElementById("gsCons").checked,done:false,thumb:draftThumbData||"",vis,_pendingSync:true});
+  draftThumbData="";saveLocalCache();closeM();render();scheduleAutoPush();
+}
+
+function saveItin(){
+  if(isZeldaReadOnlyItin())return showToast("🔒 Zelda 視角唯讀");
+  let d=document.getElementById("f1").value, t=document.getElementById("f2").value, ti=document.getElementById("f3").value, c=document.getElementById("f4").value, p=document.getElementById("fPrice").value.trim(), n=document.getElementById("f5").value;
+  if(!d||!ti)return alert("請填日期同地點");
+  const lockedTime=Boolean(document.getElementById("fLockTime")?.checked);
+  const cleanDrive=normalizeExternalUrl(document.getElementById("fDriveUrl")?.value||"");
+  const emojiInp=document.getElementById("fEmoji");
+  const rawEmoji=emojiInp.dataset.noneFlag==="1"?"NONE":(emojiInp.value||"").trim();
+  const vouchers=[...draftItinVouchers];
+  const newItem={idx:Date.now(),uid:makeClientUid("itin"),d,t,title:ti,cat:c,note:n,price:p,emoji:rawEmoji,lockedTime,driveUrl:cleanDrive,vouchers,_pendingSync:true};
+  if(lockedTime){
+    if(!db.lockedTimesByKey)db.lockedTimesByKey={};
+    db.lockedTimesByKey[getCardKey(newItem)]=t;
+  }
+  if(rawEmoji){
+    if(!db.cardEmojisByKey)db.cardEmojisByKey={};
+    db.cardEmojisByKey[getCardKey(newItem)]=rawEmoji;
+  }
+  if(cleanDrive){
+    if(!db.driveUrlsByKey)db.driveUrlsByKey={};
+    db.driveUrlsByKey[getCardKey(newItem)]=cleanDrive;
+  }
+  db.itin.push(newItem);
+  draftItinVouchers=[];
+  saveLocalCache();closeM();render();scheduleAutoPush();
+  showToast("⏳ 已儲存，背景自動上傳至 Google Sheet...");
+}
+
+function saveList(){
+  let who=normalizeLuggageOwner(document.getElementById("fBagSel")?.value||"共用","共用");
+  let vis=normalizeVis(document.getElementById("fVisSel")?.value||"ALL");
+  let i=document.getElementById("f1").value, n=document.getElementById("f2").value;
+  if(!i)return alert("請填項目名稱");
+  const thumb=draftThumbData||"";
+  db.list.unshift({idx:Date.now(),uid:makeClientUid("lug"),type:"行李",who,item:i,note:`[${who}] ${n}`.trim(),price:"",consumable:false,done:false,thumb,vis,_pendingSync:true});
+  draftThumbData="";
+  saveLocalCache();closeM();render();scheduleAutoPush();showToast(`✅ 已加入 ${who} 行李`);
+}
+
+function savePhoto(){
+  let d=document.getElementById("f1").value, w=document.getElementById("f2").value, v=normalizeVis(document.getElementById("fVisPh").value), l=document.getElementById("f3").value, file=document.getElementById("f4").files[0];
+  if(!file)return alert("請揀相片");
+  document.getElementById("pSaveBtn").innerText="處理中...";
+  let reader=new FileReader();
+  reader.onload=e=>{
+    let img=new Image();
+    img.onload=()=>{
+      let cv=document.createElement("canvas"), maxW=700, scale=Math.min(1,maxW/img.width);
+      cv.width=img.width*scale; cv.height=img.height*scale;
+      cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+      let b64=cv.toDataURL("image/jpeg",0.6);
+      db.photo.unshift({idx:Date.now(),uid:makeClientUid("ph"),d,who:w,loc:l||"精選相片",fname:file.name,img:b64,vis:v,_pendingSync:true});
+      saveLocalCache();closeM();render();scheduleAutoPush();
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function copyPhotoList(){
+  if(!db.photo.length)return alert("暫無相片紀錄");
+  let txt="📸 2026 日本之旅精選原圖檔名清單\n\n";
+  [...new Set(db.photo.map(x=>x.d))].forEach(d=>{
+    txt+=`【${d}】\n`;
+    db.photo.filter(x=>x.d===d).forEach(x=>txt+=`- ${x.who}｜${x.loc}：${x.fname}\n`);
+    txt+="\n";
+  });
+  navigator.clipboard.writeText(txt).then(()=>alert("已複製按日期分類嘅原圖檔名清單！"));
+}
+
+function initFloatingFab(){
+  const fab=document.getElementById("floatFab");
+  if(!fab)return;
+  let moved=false, startX=0, startY=0, origLeft=0, origTop=0;
+  fab.addEventListener("pointerdown", e=>{
+    e.preventDefault();fab.setPointerCapture(e.pointerId);
+    const rect=fab.getBoundingClientRect();
+    startX=e.clientX;startY=e.clientY;origLeft=rect.left;origTop=rect.top;moved=false;
+    fab.classList.add("dragging");
+  });
+  fab.addEventListener("pointermove", e=>{
+    if(!fab.classList.contains("dragging"))return;
+    const dx=e.clientX-startX, dy=e.clientY-startY;
+    if(Math.abs(dx)>6||Math.abs(dy)>6)moved=true;
+    if(moved){
+      const nextL=Math.max(8,Math.min(window.innerWidth-56,origLeft+dx));
+      const nextT=Math.max(54,Math.min(window.innerHeight-124,origTop+dy));
+      fab.style.left=nextL+"px";fab.style.top=nextT+"px";fab.style.right="auto";fab.style.bottom="auto";
+    }
+  });
+  fab.addEventListener("pointerup", ()=>{
+    fab.classList.remove("dragging");
+    if(!moved)openAdd();
+  });
+}
+
+loadLocalCache();
+initFloatingFab();
+syncPoolBtn();
+updateAuthUI();
+render();
+startHotSync();
+syncNow(true);
+</script>
+  </body>
+</html>
